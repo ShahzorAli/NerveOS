@@ -1,49 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* === FIGMA CRM WOOKROOM EXACT COLOR PALETTE === */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Backgrounds */
+  --bg-body: #F8F9FA;          /* Soft light gray background */
+  --bg-card: #FFFFFF;          /* Pure white cards */
+  --bg-sidebar: #FFFFFF;       /* White sidebar */
+  --bg-sidebar-hover: #F0F4FF; /* Very light blue for hover */
+  --bg-sidebar-active: #E8ECFF; /* Light blue for active item */
 
-html {
-  height: 100%;
-}
+  /* Text */
+  --text-primary: #1A1D23;     /* Near-black headings */
+  --text-secondary: #5A6172;   /* Gray body text */
+  --text-muted: #9EA5B4;       /* Placeholder / light text */
+  --text-sidebar: #5A6172;     /* Sidebar link color */
+  --text-sidebar-active: #3D5AFE; /* Sidebar active link text color */
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  /* Primary Blue (buttons, links, accents) */
+  --primary: #3D5AFE;
+  --primary-hover: #3451E0;
+  --primary-light: #E8ECFF;    /* Light blue tint backgrounds */
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Borders */
+  --border-light: #EAECF0;
+  --border-focus: #3D5AFE;
+
+  /* Button Primary */
+  --btn-primary-bg: #3D5AFE;
+  --btn-primary-hover: #3451E0;
+  --btn-primary-text: #ffffff;
+
+  /* Button Secondary */
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-border: #DCDFE4;
+  --btn-secondary-hover: #F5F6FA;
+  --btn-secondary-text: #1A1D23;
+
+  /* Semantic colors */
+  --green: #22C55E;
+  --green-light: #DCFCE7;
+  --green-text: #166534;
+  --red: #EF4444;
+  --red-light: #FEE2E2;
+  --red-text: #991B1B;
+  --yellow: #F59E0B;
+  --yellow-light: #FEF3C7;
+  --yellow-text: #92400E;
+  --purple: #A855F7;
+  --purple-light: #F3E8FF;
+  --purple-text: #7E22CE;
+  --blue-light: #DBEAFE;
+  --blue-text: #1E40AF;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 4px 12px rgba(61, 90, 254, 0.15);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 a {
-  color: inherit;
+  color: var(--primary);
   text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+a:hover {
+  text-decoration: underline;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.input-field {
+  padding: 10px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.input-field:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(61, 90, 254, 0.1);
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+  will-change: transform, box-shadow;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+  box-shadow: 0 6px 16px rgba(61, 90, 254, 0.25), 0 2px 4px rgba(61, 90, 254, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 2px 8px rgba(61, 90, 254, 0.2);
+}
+
+.btn-primary:disabled {
+  background-color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid var(--btn-secondary-border);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  will-change: transform, box-shadow;
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+  border-color: #C8CBD2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================
+   AUTH CARD
+   ============================================ */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.iconBtn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.iconBtn:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+  transform: scale(1.1);
+}
+
+.iconBtn:active {
+  transform: scale(0.92);
 }
