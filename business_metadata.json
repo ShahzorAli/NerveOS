@@ -1,0 +1,793 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "description": "NerveOS multi-industry business metadata definitions for Leads, Jobs, and Inventory modules. Provides template configs, placeholders, field options, and industry-specific defaults for generic B2B field services and specialized verticals (Solar, HVAC, Roofing, Dental, Electrical).",
+  "defaultIndustry": "solar",
+  "industries": {
+    "generic": {
+      "id": "generic",
+      "name": "Generic Field Service & B2B",
+      "tagline": "Standard field service operations, maintenance, installations, and repairs",
+      "icon": "🛠️",
+      "leads": {
+        "page": {
+          "title": "Leads & Pipeline",
+          "subtitle": "Track incoming opportunities, customer inquiries, and deal conversions"
+        },
+        "modal": {
+          "title": "Add New Lead",
+          "subtitle": "Lead will be auto-scored and assigned on submit",
+          "placeholders": {
+            "fullName": "Jane Smith",
+            "phone": "+1 555 0100",
+            "email": "jane@company.com",
+            "company": "Acme Corp / Smith Residence",
+            "estimatedValue": "5000",
+            "address": "123 Main St, City, State",
+            "firstContactNotes": "Customer requested an initial consultation and quote...",
+            "referrer": "Who referred this contact?"
+          },
+          "sources": [
+            { "id": "form", "label": "Website Form" },
+            { "id": "referral", "label": "Referral" },
+            { "id": "call", "label": "Phone Inquiry" },
+            { "id": "ad", "label": "Ad Campaign" },
+            { "id": "walk-in", "label": "Walk-in" },
+            { "id": "whatsapp", "label": "WhatsApp / Chat" },
+            { "id": "other", "label": "Other" }
+          ],
+          "contactMethods": ["Phone", "Email", "WhatsApp", "SMS"],
+          "industryFields": [
+            {
+              "id": "project_scope",
+              "label": "Project Scope / Requirement",
+              "type": "select",
+              "options": ["New Installation", "Repair / Fix", "Scheduled Maintenance", "Inspection / Audit", "Consultation"],
+              "placeholder": "Select scope…"
+            },
+            {
+              "id": "property_type",
+              "label": "Property / Facility Type",
+              "type": "select",
+              "options": ["Residential Single-Family", "Commercial Office", "Industrial / Warehouse", "Retail", "Multi-Unit Residential"],
+              "placeholder": "Select property type…"
+            },
+            {
+              "id": "urgency",
+              "label": "Service Timeline",
+              "type": "select",
+              "options": ["Emergency (Within 24h)", "This Week", "Within 1 Month", "Planning / Budgeting Phase"],
+              "placeholder": "Select timeline…"
+            }
+          ]
+        },
+        "pipelineStages": [
+          { "id": "new", "label": "New Lead", "color": "#94A3B8" },
+          { "id": "contacted", "label": "Contacted", "color": "#3B82F6" },
+          { "id": "qualified", "label": "Qualified", "color": "#8B5CF6" },
+          { "id": "proposal", "label": "Proposal Sent", "color": "#F59E0B" },
+          { "id": "won", "label": "Won / Contracted", "color": "#10B981" },
+          { "id": "lost", "label": "Lost", "color": "#EF4444" }
+        ],
+        "lostReasons": [
+          "Price too high",
+          "Went with competitor",
+          "Bad timing",
+          "Not interested",
+          "No response",
+          "Project cancelled",
+          "Budget cut",
+          "Other"
+        ],
+        "suggestedTags": ["residential", "commercial", "high-value", "urgent", "recurring"]
+      },
+      "jobs": {
+        "page": {
+          "title": "Scheduling & Jobs",
+          "subtitle": "Dispatch crews, track milestone progression, and generate invoices"
+        },
+        "modal": {
+          "title": "New Job",
+          "subtitle": "Fill in the details to schedule a new job",
+          "placeholders": {
+            "title": "e.g. Facility HVAC Maintenance — Acme HQ",
+            "notes": "Access codes, customer on-site contact, safety equipment required...",
+            "duration": "120"
+          },
+          "jobTypes": [
+            {
+              "id": "standard_installation",
+              "label": "Standard Installation",
+              "description": "Full setup and deployment of equipment",
+              "defaultDuration": 240,
+              "milestoneTemplate": [
+                "Site Assessment",
+                "Equipment Delivery",
+                "Installation & Setup",
+                "Quality Testing",
+                "Customer Sign-off"
+              ]
+            },
+            {
+              "id": "preventative_maintenance",
+              "label": "Preventative Maintenance",
+              "description": "Routine scheduled service and component inspection",
+              "defaultDuration": 120,
+              "milestoneTemplate": [
+                "Pre-Check Diagnostic",
+                "Cleaning & Lubrication",
+                "Component Calibration",
+                "Final Verification"
+              ]
+            },
+            {
+              "id": "emergency_repair",
+              "label": "Emergency Repair / Diagnostic",
+              "description": "Urgent on-site diagnosis and rapid remediation",
+              "defaultDuration": 180,
+              "milestoneTemplate": [
+                "Fault Isolation",
+                "Part Replacement",
+                "Testing & Validation",
+                "Service Resolution"
+              ]
+            },
+            {
+              "id": "consultation_inspection",
+              "label": "Consultation & Inspection",
+              "description": "Detailed site survey, measurements, and scope definition",
+              "defaultDuration": 60,
+              "milestoneTemplate": [
+                "Site Walkthrough",
+                "Measurements & Photos",
+                "Estimate Formulation",
+                "Client Debrief"
+              ]
+            }
+          ]
+        },
+        "milestoneConfig": {
+          "allowCustomMilestones": true,
+          "requireProofOnMilestones": ["Installation & Setup", "Quality Testing", "Customer Sign-off"]
+        }
+      },
+      "inventory": {
+        "page": {
+          "title": "Assets & Inventory",
+          "subtitle": "Stock levels, serialized equipment tracking, parts receiving, and warehouse transfers"
+        },
+        "newItemTypeModal": {
+          "title": "New Item Type",
+          "subtitle": "Define what this business tracks — catalog setup, not receiving",
+          "placeholders": {
+            "name": "e.g. Heavy-Duty Compressor Unit 5HP",
+            "sku": "Auto-generated or custom (e.g. CMP-5HP)",
+            "supplier": "Industrial Supply Direct",
+            "description": "Standard high-performance compressor unit...",
+            "unitPrice": "450.00",
+            "threshold": "5",
+            "reorderQty": "10",
+            "warrantyMonths": "24"
+          },
+          "categories": [
+            "Equipment & Machinery",
+            "Spare Parts",
+            "Fasteners & Hardware",
+            "Consumables",
+            "Tools & Safety Gear",
+            "Fluids & Lubricants",
+            "Electrical Components"
+          ],
+          "unitsOfMeasure": ["unit", "piece", "meter", "roll", "box", "pack", "kg", "liter"],
+          "trackingModes": {
+            "bulk": {
+              "label": "Bulk / Consumable",
+              "description": "Track by quantity only — bolts, lubricants, cables, filters",
+              "exampleItems": ["Mounting Bolts M8 (100pk)", "Hydraulic Fluid 5L", "Safety Gloves"]
+            },
+            "serialized": {
+              "label": "Serialized Asset",
+              "description": "Each unit has a unique serial number — machinery, high-value devices, tools",
+              "exampleItems": ["Compressor Unit 5HP", "Diagnostic Scanner Tool", "Generator 10kVA"],
+              "defaultWarrantyMonths": 24
+            }
+          }
+        },
+        "receiveStockModal": {
+          "title": "Receive Stock",
+          "placeholders": {
+            "supplier": "e.g. Master Supply Logistics",
+            "costPerUnit": "e.g. 350.00",
+            "serialNumberPattern": "e.g. SN-2026-XXXXX"
+          },
+          "supplierExamples": ["Grainger", "Fastenal", "Ferguson", "Global Industrial"]
+        }
+      }
+    },
+    "solar": {
+      "id": "solar",
+      "name": "Solar & Renewable Energy",
+      "tagline": "Photovoltaic installations, battery retrofits, commercial solar arrays, and inverter maintenance",
+      "icon": "☀️",
+      "leads": {
+        "page": {
+          "title": "Leads & Pipeline",
+          "subtitle": "Track residential and commercial solar inquiries, utility bill audits, and site survey requests"
+        },
+        "modal": {
+          "title": "Add New Lead",
+          "subtitle": "Lead will be auto-scored and assigned on submit.",
+          "placeholders": {
+            "fullName": "Marcus Johnson",
+            "phone": "+1 555 0101",
+            "email": "marcus@johnsonhome.com",
+            "company": "Johnson Residence",
+            "estimatedValue": "15000",
+            "address": "142 Sunridge Dr, Phoenix AZ",
+            "firstContactNotes": "Interested in 10kW residential solar system. South-facing tile roof.",
+            "referrer": "Elena Rodriguez (Past Customer)"
+          },
+          "sources": [
+            { "id": "form", "label": "Website Form" },
+            { "id": "referral", "label": "Referral" },
+            { "id": "call", "label": "Inbound / Cold Call" },
+            { "id": "ad", "label": "Solar Ad Campaign (Google/Meta)" },
+            { "id": "walk-in", "label": "Canvassing / Walk-in" },
+            { "id": "whatsapp", "label": "WhatsApp / SMS" },
+            { "id": "other", "label": "Other" }
+          ],
+          "contactMethods": ["Phone", "Email", "WhatsApp", "SMS"],
+          "industryFields": [
+            {
+              "id": "monthly_electric_bill",
+              "label": "☀️ Avg. Monthly Electricity Bill",
+              "type": "text",
+              "placeholder": "e.g. $280"
+            },
+            {
+              "id": "roof_type",
+              "label": "☀️ Roof Type",
+              "type": "select",
+              "options": ["Tile (Concrete/Spanish)", "Asphalt Shingle", "Standing Seam Metal", "Flat / TPO Membrane", "Ground Mount"],
+              "placeholder": "Select roof type…"
+            },
+            {
+              "id": "utility_provider",
+              "label": "☀️ Utility Provider",
+              "type": "text",
+              "placeholder": "e.g. APS, SRP, PG&E, ConEd"
+            },
+            {
+              "id": "battery_interest",
+              "label": "☀️ Battery Storage Interest",
+              "type": "select",
+              "options": ["Solar + Battery Storage", "Solar Only (Grid-Tied)", "Battery Retrofit Only"],
+              "placeholder": "Select system preference…"
+            }
+          ]
+        },
+        "pipelineStages": [
+          { "id": "new", "label": "New Lead", "color": "#94A3B8" },
+          { "id": "contacted", "label": "Contacted", "color": "#3B82F6" },
+          { "id": "qualified", "label": "Qualified", "color": "#8B5CF6" },
+          { "id": "proposal", "label": "Proposal & Design", "color": "#F59E0B" },
+          { "id": "won", "label": "Won / Contract Signed", "color": "#10B981" },
+          { "id": "lost", "label": "Lost", "color": "#EF4444" }
+        ],
+        "lostReasons": [
+          "Roof in poor condition",
+          "HOA rejected design",
+          "Financing / Credit declined",
+          "Price too high vs competitor",
+          "Shading issues / Low ROI",
+          "Customer postponed project",
+          "No utility net metering available",
+          "Other"
+        ],
+        "suggestedTags": ["residential", "commercial", "10kw+", "battery-addon", "high-bill", "ground-mount"]
+      },
+      "jobs": {
+        "page": {
+          "title": "Scheduling & Jobs",
+          "subtitle": "Dispatch installers & electricians, track permitting & PTO milestones, and manage solar hardware reservations"
+        },
+        "modal": {
+          "title": "New Job",
+          "subtitle": "Fill in the details to schedule a new solar job",
+          "placeholders": {
+            "title": "e.g. Residential 10kW Solar Install — Martinez",
+            "notes": "South-facing roof, 22 panels. Panel upgrade to 200A main service panel required. Customer is home all day.",
+            "duration": "480"
+          },
+          "jobTypes": [
+            {
+              "id": "solar_residential",
+              "label": "Solar Installation (Residential)",
+              "description": "Standard rooftop residential PV installation",
+              "defaultDuration": 480,
+              "milestoneTemplate": [
+                "Site Survey",
+                "Permit Approved",
+                "Panel Installation",
+                "Inverter Setup",
+                "Final Inspection",
+                "Permission to Operate (PTO)"
+              ]
+            },
+            {
+              "id": "solar_commercial",
+              "label": "Solar Installation (Commercial)",
+              "description": "Large-scale commercial ground mount or commercial rooftop array",
+              "defaultDuration": 960,
+              "milestoneTemplate": [
+                "Engineering Design",
+                "Permit Submission",
+                "Structural Mounting",
+                "Electrical Installation",
+                "Commissioning",
+                "PTO Approval"
+              ]
+            },
+            {
+              "id": "battery",
+              "label": "Battery Backup",
+              "description": "Tesla Powerwall, Enphase 5P, or SolarEdge Energy Bank retrofit",
+              "defaultDuration": 240,
+              "milestoneTemplate": [
+                "Delivery Confirmed",
+                "Main Panel & Gateway Install",
+                "Battery Mounting & Wiring",
+                "System Commissioning & Testing",
+                "Customer Sign-off & App Setup"
+              ]
+            },
+            {
+              "id": "maintenance",
+              "label": "Maintenance / Service",
+              "description": "Annual panel cleaning, inverter diagnostics, and thermal imaging check",
+              "defaultDuration": 180,
+              "milestoneTemplate": [
+                "Diagnostic & Production Audit",
+                "Panel Cleaning / Hardware Tightening",
+                "Inverter Firmware & Re-test",
+                "Quality Check"
+              ]
+            },
+            {
+              "id": "warranty",
+              "label": "Warranty Visit",
+              "description": "Microinverter RMA, optimizer failure, or rapid shutdown repair",
+              "defaultDuration": 120,
+              "milestoneTemplate": [
+                "Diagnosis & String Verification",
+                "RMA Parts Claim / Ordered",
+                "On-Site Repair & Replacement",
+                "Closed & Re-monitored"
+              ]
+            }
+          ]
+        },
+        "milestoneConfig": {
+          "allowCustomMilestones": true,
+          "requireProofOnMilestones": ["Panel Installation", "Inverter Setup", "Final Inspection"]
+        }
+      },
+      "inventory": {
+        "page": {
+          "title": "Assets & Inventory",
+          "subtitle": "Track panels, inverters, batteries, racking hardware, and balance of system (BOS) components"
+        },
+        "newItemTypeModal": {
+          "title": "New Item Type",
+          "subtitle": "Define what this business tracks — catalog setup, not receiving",
+          "placeholders": {
+            "name": "e.g. Hybrid Inverter 5kW",
+            "sku": "INV-5KW",
+            "supplier": "PowerEdge Distributors / SunTech",
+            "description": "5kW hybrid inverter with battery management and grid-tie capability",
+            "unitPrice": "1450.00",
+            "threshold": "10",
+            "reorderQty": "20",
+            "warrantyMonths": "120"
+          },
+          "categories": [
+            "Solar Panels",
+            "Inverters",
+            "Batteries",
+            "Racking & Hardware",
+            "Wiring & Conduit",
+            "Protection & Disconnects",
+            "Monitoring & Gateways",
+            "EV Chargers"
+          ],
+          "unitsOfMeasure": ["unit", "piece", "meter", "roll", "box", "pack", "ft"],
+          "trackingModes": {
+            "bulk": {
+              "label": "Bulk / Consumable",
+              "description": "Track by quantity only — mounting rails, PV cables, DC fuses, screws",
+              "exampleItems": ["PV Cable 10AWG (500ft)", "Aluminium Roof Rails (10m)", "DC Fuse 63A", "Stainless Screws M6 (100pk)"]
+            },
+            "serialized": {
+              "label": "Serialized Asset",
+              "description": "Each unit has a serial number & warranty — inverters, batteries, high-wattage PV panels, microinverters",
+              "exampleItems": ["Monocrystalline Panel 400W", "Hybrid Inverter 5kW", "Lithium Battery 10kWh", "Enphase IQ8+ Microinverter"],
+              "defaultWarrantyMonths": 120
+            }
+          }
+        },
+        "receiveStockModal": {
+          "title": "Receive Stock",
+          "placeholders": {
+            "supplier": "e.g. SunTech Suppliers, CED Greentech, BayWa r.e.",
+            "costPerUnit": "e.g. 1450.00",
+            "serialNumberPattern": "e.g. INV-SN-2026-XXXX"
+          },
+          "supplierExamples": ["CED Greentech", "BayWa r.e.", "Sunrun Supply", "Krannich Solar", "Soligent"]
+        }
+      }
+    },
+    "hvac": {
+      "id": "hvac",
+      "name": "HVAC & Mechanical Services",
+      "tagline": "Heating, ventilation, air conditioning installation, ductwork, and seasonal tune-ups",
+      "icon": "❄️",
+      "leads": {
+        "page": {
+          "title": "Leads & Pipeline",
+          "subtitle": "Manage replacement quotes, seasonal AC tune-ups, heat pump rebates, and emergency heating calls"
+        },
+        "modal": {
+          "title": "Add New Lead",
+          "subtitle": "Lead will be auto-scored and assigned on submit.",
+          "placeholders": {
+            "fullName": "Robert Davis",
+            "phone": "+1 555 0144",
+            "email": "robert@davisestates.com",
+            "company": "Davis Residence",
+            "estimatedValue": "9500",
+            "address": "77 Crestview Lane, Dallas TX",
+            "firstContactNotes": "Current 15-year-old R-22 system failed. Seeking dual-fuel heat pump replacement.",
+            "referrer": "HomeAdvisor / Google Ad"
+          },
+          "sources": [
+            { "id": "form", "label": "Website Form" },
+            { "id": "referral", "label": "Customer Referral" },
+            { "id": "call", "label": "Emergency Phone Line" },
+            { "id": "ad", "label": "Google Local Services Ad" },
+            { "id": "walk-in", "label": "Home Show / Event" },
+            { "id": "whatsapp", "label": "Text / Chat" },
+            { "id": "other", "label": "Home Warranty Dispatch" }
+          ],
+          "contactMethods": ["Phone", "SMS", "Email"],
+          "industryFields": [
+            {
+              "id": "system_type",
+              "label": "❄️ System Requested",
+              "type": "select",
+              "options": ["Central Heat Pump (Ducted)", "Ductless Mini-Split", "Gas Furnace + AC", "Geothermal", "Commercial Rooftop RTU"],
+              "placeholder": "Select system type…"
+            },
+            {
+              "id": "square_footage",
+              "label": "❄️ Home / Facility Sq. Footage",
+              "type": "text",
+              "placeholder": "e.g. 2,400 sq ft"
+            },
+            {
+              "id": "ductwork_condition",
+              "label": "❄️ Ductwork Status",
+              "type": "select",
+              "options": ["Existing Ducts in Good Condition", "Ducts Need Inspection / Sealing", "No Existing Ducts (Mini-split needed)", "Full Duct Replacement"],
+              "placeholder": "Select duct status…"
+            }
+          ]
+        },
+        "pipelineStages": [
+          { "id": "new", "label": "New Lead", "color": "#94A3B8" },
+          { "id": "contacted", "label": "Dispatched / Contacted", "color": "#3B82F6" },
+          { "id": "qualified", "label": "Load Calc & Audit", "color": "#8B5CF6" },
+          { "id": "proposal", "label": "Quote Presented", "color": "#F59E0B" },
+          { "id": "won", "label": "Deposit Paid / Won", "color": "#10B981" },
+          { "id": "lost", "label": "Lost", "color": "#EF4444" }
+        ],
+        "lostReasons": [
+          "Competitor had immediate install availability",
+          "Price too high / Financed elsewhere",
+          "Repaired old system instead of replacing",
+          "Home warranty replaced with minimum standard",
+          "Customer cancelled project",
+          "Other"
+        ],
+        "suggestedTags": ["heat-pump", "emergency-ac", "mini-split", "duct-replacement", "commercial-rtu"]
+      },
+      "jobs": {
+        "page": {
+          "title": "Scheduling & Jobs",
+          "subtitle": "Dispatch certified HVAC techs, track refrigerant recovery and commissioning checklists"
+        },
+        "modal": {
+          "title": "New Job",
+          "subtitle": "Schedule an HVAC service, retrofit, or maintenance job",
+          "placeholders": {
+            "title": "e.g. 4-Ton Variable Speed Heat Pump Install — Davis",
+            "notes": "Attic air handler unit access through master hallway. Condenser pad on west side. Reclaim R-410A before removal.",
+            "duration": "360"
+          },
+          "jobTypes": [
+            {
+              "id": "hvac_replacement",
+              "label": "Complete System Replacement",
+              "description": "Full condenser, air handler / furnace, and line set installation",
+              "defaultDuration": 480,
+              "milestoneTemplate": [
+                "Old System Reclaim & Removal",
+                "Pad & Line Set Placement",
+                "Indoor Unit & Plenum Fabrication",
+                "Electrical & Thermostat Wiring",
+                "Nitrogen Pressure Test & Vacuum Pull",
+                "Refrigerant Charge & Airflow Commissioning",
+                "Customer Demonstration & Handover"
+              ]
+            },
+            {
+              "id": "seasonal_tuneup",
+              "label": "Seasonal Maintenance (21-Point Tune-up)",
+              "description": "Coil clean, capacitor test, static pressure check, and filter change",
+              "defaultDuration": 90,
+              "milestoneTemplate": [
+                "Electrical Component Diagnostic",
+                "Coil Cleaning & Drain Line Flush",
+                "Refrigerant Level & Temperature Split Check",
+                "Safety Controls Verification",
+                "Report Provided to Homeowner"
+              ]
+            },
+            {
+              "id": "emergency_repair",
+              "label": "No Cooling / No Heating Diagnostic",
+              "description": "Same-day troubleshooting and immediate part swap",
+              "defaultDuration": 120,
+              "milestoneTemplate": [
+                "Fault Code & Circuit Analysis",
+                "Component Repair / Replacement",
+                "Subcool / Superheat Verification",
+                "Service Resolution & Invoice"
+              ]
+            }
+          ]
+        },
+        "milestoneConfig": {
+          "allowCustomMilestones": true,
+          "requireProofOnMilestones": ["Nitrogen Pressure Test & Vacuum Pull", "Refrigerant Charge & Airflow Commissioning"]
+        }
+      },
+      "inventory": {
+        "page": {
+          "title": "Assets & Inventory",
+          "subtitle": "Manage condensers, air handlers, compressors, TXVs, refrigerant cylinders, and sheet metal supplies"
+        },
+        "newItemTypeModal": {
+          "title": "New Item Type",
+          "subtitle": "Define HVAC equipment and consumable parts",
+          "placeholders": {
+            "name": "e.g. 4-Ton 18 SEER2 Heat Pump Condenser",
+            "sku": "HP-4T-18SEER",
+            "supplier": "Carrier / Trane Commercial Supply",
+            "description": "Inverter-driven variable capacity outdoor heat pump unit",
+            "unitPrice": "2800.00",
+            "threshold": "3",
+            "reorderQty": "5",
+            "warrantyMonths": "120"
+          },
+          "categories": [
+            "Condensers & Heat Pumps",
+            "Air Handlers & Coils",
+            "Gas Furnaces",
+            "Refrigerants & Chemicals",
+            "Thermostats & Controls",
+            "Ductwork & Sheet Metal",
+            "Capacitors, Contactors & Motors",
+            "Filtration & IAQ"
+          ],
+          "unitsOfMeasure": ["unit", "piece", "cylinder", "box", "meter", "roll", "lbs"],
+          "trackingModes": {
+            "bulk": {
+              "label": "Bulk / Consumables",
+              "description": "Track by quantity — refrigerant cylinders (lbs), flex duct (boxes), mastic, silver tape, wire nuts",
+              "exampleItems": ["R-454B Refrigerant 25lb Cylinder", "16-Inch R-8 Flex Duct (25ft Box)", "45/5 Dual Run Capacitor", "Mastic Sealant Tub (1 Gallon)"]
+            },
+            "serialized": {
+              "label": "Serialized Equipment",
+              "description": "Major mechanical units requiring serial numbers for manufacturer warranty registration",
+              "exampleItems": ["4-Ton Inverter Condenser", "Multi-Position Air Handler", "80% Two-Stage Gas Furnace", "Ductless 36k BTU Multi-Zone Outdoor Unit"],
+              "defaultWarrantyMonths": 120
+            }
+          }
+        },
+        "receiveStockModal": {
+          "title": "Receive Stock",
+          "placeholders": {
+            "supplier": "e.g. Lennox Supply, Johnstone Supply, RE Michel",
+            "costPerUnit": "e.g. 2100.00",
+            "serialNumberPattern": "e.g. 2408H-SN-XXXX"
+          },
+          "supplierExamples": ["Johnstone Supply", "Ferguson HVAC", "Carrier Enterprise", "R.E. Michel Company", "Baker Distributing"]
+        }
+      }
+    },
+    "roofing": {
+      "id": "roofing",
+      "name": "Roofing & Exterior Construction",
+      "tagline": "Reroofing, storm damage repair, commercial flat roofing, guttering, and architectural shingles",
+      "icon": "🏠",
+      "leads": {
+        "page": {
+          "title": "Leads & Pipeline",
+          "subtitle": "Track storm restoration claims, residential reroofs, and commercial flat roof bids"
+        },
+        "modal": {
+          "title": "Add New Lead",
+          "subtitle": "Lead will be auto-scored and assigned on submit.",
+          "placeholders": {
+            "fullName": "David & Sarah Miller",
+            "phone": "+1 555 0199",
+            "email": "david.miller@gmail.com",
+            "company": "Miller Property",
+            "estimatedValue": "18000",
+            "address": "402 Whispering Pines, Denver CO",
+            "firstContactNotes": "Hail storm damage inspection needed. Insurance adjuster scheduled for Friday.",
+            "referrer": "Door-to-door canvassing / Neighbor referral"
+          },
+          "sources": [
+            { "id": "form", "label": "Website Form" },
+            { "id": "referral", "label": "Neighbor / Insurance Referral" },
+            { "id": "call", "label": "Inbound Storm Damage Call" },
+            { "id": "ad", "label": "Post-Storm Social Ad" },
+            { "id": "walk-in", "label": "Canvassing Team" },
+            { "id": "other", "label": "Insurance Preferred Vendor" }
+          ],
+          "contactMethods": ["Phone", "SMS", "Email"],
+          "industryFields": [
+            {
+              "id": "roof_pitch_type",
+              "label": "🏠 Material & Pitch",
+              "type": "select",
+              "options": ["Architectural Asphalt Shingle", "Impact-Resistant Class 4 Shingle", "Standing Seam Metal", "Concrete / Clay Tile", "Commercial TPO / EPDM Flat"],
+              "placeholder": "Select material…"
+            },
+            {
+              "id": "insurance_claim",
+              "label": "🏠 Insurance Claim Status",
+              "type": "select",
+              "options": ["No Claim (Out of Pocket)", "Claim Filed — Awaiting Adjuster", "Claim Approved — Need Estimate Match", "Claim Denied — Seeking Re-inspection"],
+              "placeholder": "Select claim status…"
+            },
+            {
+              "id": "roof_squares",
+              "label": "🏠 Estimated Size (Squares / 100 sq ft)",
+              "type": "text",
+              "placeholder": "e.g. 32 Squares"
+            }
+          ]
+        },
+        "pipelineStages": [
+          { "id": "new", "label": "New Inspection Request", "color": "#94A3B8" },
+          { "id": "contacted", "label": "Inspection Completed", "color": "#3B82F6" },
+          { "id": "qualified", "label": "Insurance Scope Met", "color": "#8B5CF6" },
+          { "id": "proposal", "label": "Contract & Shingle Selection", "color": "#F59E0B" },
+          { "id": "won", "label": "Scheduled / Won", "color": "#10B981" },
+          { "id": "lost", "label": "Lost", "color": "#EF4444" }
+        ],
+        "lostReasons": [
+          "Insurance claim denied without appeal",
+          "Customer went with cheaper competitor",
+          "Customer decided on minor patch instead of reroof",
+          "Customer kept insurance proceeds",
+          "Other"
+        ],
+        "suggestedTags": ["insurance-claim", "hail-damage", "class-4", "tpo-flat", "full-tearoff"]
+      },
+      "jobs": {
+        "page": {
+          "title": "Scheduling & Jobs",
+          "subtitle": "Coordinate tear-off crews, shingle drop deliveries, dumpster placement, and municipal inspections"
+        },
+        "modal": {
+          "title": "New Job",
+          "subtitle": "Schedule a tear-off and roof installation job",
+          "placeholders": {
+            "title": "e.g. 32-Square Architectural Shingle Reroof — Miller",
+            "notes": "Driveway clear for dumpster drop 7:00 AM. Watch landscaping around front flowerbeds. Replace damaged decking as needed.",
+            "duration": "600"
+          },
+          "jobTypes": [
+            {
+              "id": "residential_reroof",
+              "label": "Residential Roof Replacement",
+              "description": "Full tear-off, synthetic underlayment, ice & water shield, and shingle install",
+              "defaultDuration": 600,
+              "milestoneTemplate": [
+                "Dumpster & Material Drop Verification",
+                "Tear-Off & Decking Inspection",
+                "Underlayment, Drip Edge & Valley Flashing",
+                "Shingle / Tile Application",
+                "Ridge Vent & Pipe Boot Sealing",
+                "Ground Magnetic Sweep & Cleanup",
+                "Final Quality Inspection & Sign-off"
+              ]
+            },
+            {
+              "id": "commercial_flat_roof",
+              "label": "Commercial TPO / EPDM Membrane",
+              "description": "Single-ply commercial roofing system with ISO board insulation",
+              "defaultDuration": 960,
+              "milestoneTemplate": [
+                "Substrate Preparation",
+                "Insulation Board Fastening",
+                "Membrane Heat Welding & Flashing",
+                "Parapet & Drain Terminations",
+                "Core Sampling & Manufacturer Inspection"
+              ]
+            }
+          ]
+        },
+        "milestoneConfig": {
+          "allowCustomMilestones": true,
+          "requireProofOnMilestones": ["Tear-Off & Decking Inspection", "Shingle / Tile Application", "Final Quality Inspection & Sign-off"]
+        }
+      },
+      "inventory": {
+        "page": {
+          "title": "Assets & Inventory",
+          "subtitle": "Manage bundles of shingles, underlayment rolls, coils of roofing nails, ridge vents, and flashings"
+        },
+        "newItemTypeModal": {
+          "title": "New Item Type",
+          "subtitle": "Define roofing materials, flashings, and safety assets",
+          "placeholders": {
+            "name": "e.g. Architectural Shingle Bundle — Charcoal Grey",
+            "sku": "SHG-ARC-GRY",
+            "supplier": "ABC Supply / Beacon Building Products",
+            "description": "Class A fire-rated, 130 MPH wind warranty architectural shingles (3 bundles / sq)",
+            "unitPrice": "38.50",
+            "threshold": "60",
+            "reorderQty": "120",
+            "warrantyMonths": "360"
+          },
+          "categories": [
+            "Shingles & Tiles",
+            "Underlayment & Membranes",
+            "Flashing & Metal Edge",
+            "Fasteners & Coils",
+            "Ventilation & Pipe Boots",
+            "Sealants & Adhesives",
+            "Ladders & Fall Protection"
+          ],
+          "unitsOfMeasure": ["bundle", "square", "roll", "box", "piece", "pallet"],
+          "trackingModes": {
+            "bulk": {
+              "label": "Bulk Materials",
+              "description": "Track by quantity — bundles, rolls of underlayment, boxes of coil nails, cans of roof cement",
+              "exampleItems": ["Synthetic Underlayment (10 Sq Roll)", "Coil Roofing Nails 1-1/4\" (7,200 Box)", "Aluminum Drip Edge 10ft", "Ice & Water Shield 2 Sq Roll"]
+            },
+            "serialized": {
+              "label": "Serialized Equipment",
+              "description": "High-value trailers, pneumatic nail guns, safety harness kits, and generators",
+              "exampleItems": ["Hydraulic Dump Trailer 14k", "Pneumatic Coil Nailer Pro", "Drone Inspection Kit 4K"],
+              "defaultWarrantyMonths": 24
+            }
+          }
+        },
+        "receiveStockModal": {
+          "title": "Receive Stock",
+          "placeholders": {
+            "supplier": "e.g. ABC Supply Co, Beacon Roofing Supply, SRS Distribution",
+            "costPerUnit": "e.g. 34.00",
+            "serialNumberPattern": "e.g. SHG-LOT-2026-XXXX"
+          },
+          "supplierExamples": ["ABC Supply Co.", "Beacon Building Products", "SRS Distribution", "Gulfeagle Supply"]
+        }
+      }
+    }
+  }
+}

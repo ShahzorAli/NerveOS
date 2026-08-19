@@ -72,6 +72,8 @@ src/
 │
 └── config/
     └── config.ts                # ONLY place process.env is accessed
+
+business_metadata.json           # Multi-industry metadata (Solar, Generic, HVAC, Roofing)
 ```
 
 ---
@@ -147,6 +149,15 @@ Use a flex row with `overflow-x: auto` and `scroll-snap-type: x mandatory`. Each
 
 **Modal Centering**  
 Use `position: fixed; inset: 0; margin: auto; height: fit-content` instead of `top/left 50% + transform` — avoids animation jitter and works correctly with `max-height`.
+
+### Multi-Industry Metadata System (`business_metadata.json`)
+
+`business_metadata.json` at the project root provides central, structured configuration for all industry templates across the app:
+- **`leads`**: Page subtitles, modal placeholders, lead sources, industry custom fields, suggested tags, and pipeline stages.
+- **`jobs`**: Job types, default durations, milestone templates, custom fields, and required proof rules.
+- **`inventory`**: Item categories, units of measure, bulk vs serialized tracking defaults, placeholder SKU/supplier formats, and supplier directories.
+
+Available vertical definitions include: `generic` (Standard B2B Field Service), `solar` (Solar & Energy Storage), `hvac` (Mechanical & HVAC), and `roofing` (Roofing & Restoration).
 
 ---
 
