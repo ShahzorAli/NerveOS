@@ -1,0 +1,37 @@
+.viewToggle { display: flex; background: var(--bg-muted); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+.viewBtn { background: none; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--text-secondary); transition: all var(--transition-fast); }
+.viewBtn.active { background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+.addForm { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); flex-wrap: wrap; }
+
+.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 16px; }
+
+.column { flex: 0 0 220px; display: flex; flex-direction: column; gap: 8px; }
+.colHeader { display: flex; align-items: center; gap: 7px; padding: 6px 2px; }
+.colDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.colName { font-size: 12px; font-weight: 600; color: var(--text-secondary); flex: 1; }
+.colCount { font-size: 11px; font-weight: 600; background: var(--bg-muted); color: var(--text-muted); padding: 1px 6px; border-radius: 99px; }
+
+.colCards { display: flex; flex-direction: column; gap: 8px; }
+.emptyCol { text-align: center; font-size: 12px; color: var(--text-muted); padding: 20px 8px; background: var(--bg-card); border: 1px dashed var(--border); border-radius: var(--radius-md); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+  cursor: default;
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.cardTop { display: flex; align-items: flex-start; gap: 8px; }
+.cardAvatar { width: 28px; height: 28px; border-radius: 50%; background: var(--primary-muted); color: var(--primary); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cardInfo { flex: 1; min-width: 0; }
+.cardName { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cardCompany { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.cardValue { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.cardMeta { display: flex; gap: 4px; flex-wrap: wrap; }
+.cardActions { border-top: 1px solid var(--border); padding-top: 8px; }

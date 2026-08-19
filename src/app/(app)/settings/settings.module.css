@@ -1,0 +1,42 @@
+.layout { display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+
+.tabNav { display: flex; flex-direction: column; gap: 2px; }
+.tabItem {
+  display: block; width: 100%; text-align: left;
+  padding: 8px 12px; border: none; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  background: none; cursor: pointer; transition: all var(--transition-fast);
+}
+.tabItem:hover { background: var(--bg-muted); color: var(--text-primary); }
+.tabItem.active { background: var(--primary-light); color: var(--primary); }
+
+.content {}
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
+
+.teamList { display: flex; flex-direction: column; gap: 2px; }
+.teamRow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.teamRow:last-child { border-bottom: none; }
+.teamAvatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-muted); color: var(--primary); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.teamInfo { flex: 1; }
+.teamName { font-size: 13px; font-weight: 600; }
+.teamEmail { font-size: 12px; color: var(--text-muted); }
+
+.roleRow { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.roleRow:last-child { border-bottom: none; }
+
+.planCard { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.planBadge { display: inline-block; font-size: 11px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 2px 8px; border-radius: 99px; margin-bottom: 8px; }
+.planName { font-size: 22px; font-weight: 800; color: var(--text-primary); }
+.planDesc { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.planPrice { font-size: 28px; font-weight: 800; color: var(--primary); margin-top: 12px; }
+.planPrice span { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+
+.intGrid { display: flex; flex-direction: column; gap: 10px; }
+.intCard { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.intIcon { font-size: 24px; flex-shrink: 0; }
+.intInfo { flex: 1; }
+.intName { font-size: 14px; font-weight: 600; }
+.intDesc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }

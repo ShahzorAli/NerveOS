@@ -1,0 +1,15 @@
+.aiBanner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--purple-light);
+  border: 1px solid var(--purple);
+  border-radius: var(--radius-lg);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.aiIcon { font-size: 22px; flex-shrink: 0; color: var(--purple); }
+.aiContent { flex: 1; }
+.aiTitle { font-size: 13px; font-weight: 700; color: var(--purple-text); }
+.aiDesc { font-size: 13px; color: var(--purple-text); margin-top: 2px; line-height: 1.5; }

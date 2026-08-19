@@ -1,0 +1,40 @@
+.jobList { display: flex; flex-direction: column; gap: 12px; }
+
+.jobCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  transition: box-shadow var(--transition-fast);
+}
+.jobCard:hover { box-shadow: var(--shadow-md); }
+
+.jobHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.jobTitle { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.jobMeta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.jobRight { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.progressTrack { flex: 1; height: 6px; background: var(--bg-muted); border-radius: 99px; overflow: hidden; }
+.progressFill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.6s ease; }
+.progressLabel { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+.milestones { display: flex; flex-wrap: wrap; gap: 6px; }
+.milestone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--bg-card);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.milestone:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.milestone.done { background: var(--green-light); border-color: var(--green-light); color: var(--green-text); cursor: default; }
+.mDot { width: 16px; height: 16px; border-radius: 50%; background: currentColor; color: white; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.milestone:not(.done) .mDot { background: var(--border-strong); color: var(--text-muted); }
+.mTitle {}

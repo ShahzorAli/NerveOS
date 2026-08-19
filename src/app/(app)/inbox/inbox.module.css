@@ -1,0 +1,55 @@
+.tabBar { display: flex; gap: 2px; background: var(--bg-muted); border-radius: var(--radius-sm); padding: 2px; }
+.tabBtn { padding: 5px 14px; border: none; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--text-secondary); background: none; transition: all var(--transition-fast); display: flex; align-items: center; gap: 4px; }
+.tabBtn.active { background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+.inboxLayout { display: grid; grid-template-columns: 300px 1fr; gap: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; min-height: 600px; }
+
+.convList { border-right: 1px solid var(--border); overflow-y: auto; }
+.convItem { display: flex; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; background: none; border-left: none; border-right: none; border-top: none; cursor: pointer; width: 100%; position: relative; transition: background var(--transition-fast); }
+.convItem:hover { background: var(--bg-base); }
+.convItem.convActive { background: var(--primary-light); }
+.convAvatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary-muted); color: var(--primary); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.convMeta { flex: 1; min-width: 0; }
+.convTop { display: flex; justify-content: space-between; gap: 8px; }
+.convName { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.convTime { font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
+.convCompany { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.convPreview { font-size: 12px; color: var(--text-secondary); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unreadDot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 4px; }
+
+.thread { display: flex; flex-direction: column; }
+.threadHeader { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.threadTitle { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.threadMeta { font-size: 12px; color: var(--text-muted); flex: 1; }
+.threadActions { display: flex; gap: 6px; margin-left: auto; }
+
+.messages { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: 420px; }
+
+.msg { display: flex; }
+.msgUser { justify-content: flex-end; }
+.msgAi { justify-content: flex-start; }
+.msgStaff { justify-content: flex-start; }
+
+.msgBubble { max-width: 70%; }
+.msgUser .msgBubble { background: var(--primary); color: white; border-radius: 16px 16px 4px 16px; padding: 10px 14px; }
+.msgAi .msgBubble { background: var(--bg-base); border: 1px solid var(--border); border-radius: 4px 16px 16px 16px; padding: 10px 14px; }
+.msgStaff .msgBubble { background: var(--green-light); border: 1px solid var(--green-light); border-radius: 4px 16px 16px 16px; padding: 10px 14px; }
+
+.aiLabel { font-size: 10px; font-weight: 700; color: var(--primary); margin-bottom: 4px; letter-spacing: 0.05em; }
+.staffLabel { font-size: 10px; font-weight: 700; color: var(--green-text); margin-bottom: 4px; }
+.msgText { font-size: 13px; line-height: 1.5; }
+.msgUser .msgText { color: white; }
+.msgTime { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+.msgUser .msgTime { color: rgba(255,255,255,0.6); text-align: right; }
+
+.inputArea { display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--border); }
+.msgInput { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; outline: none; }
+.msgInput:focus { border-color: var(--border-focus); }
+
+.kbHeader { margin-bottom: 4px; }
+.kbSources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.kbSource { display: flex; align-items: flex-start; gap: 12px; padding: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); text-align: left; cursor: pointer; transition: all var(--transition-fast); }
+.kbSource:hover { border-color: var(--primary); background: var(--primary-light); }
+.kbSourceIcon { font-size: 24px; flex-shrink: 0; }
+.kbSourceLabel { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.kbSourceDesc { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
