@@ -1,6 +1,6 @@
 # NerveOS Architecture
 
-> Version 1.0 · Last updated November 2024
+> Version 1.1 · Last updated August 2026
 
 NerveOS is a multi-industry B2B field service operating system. This document is the authoritative reference for the codebase structure, data flow, and development rules.
 
@@ -35,6 +35,11 @@ src/
 │   │   ├── Topbar.tsx
 │   │   └── Toast.tsx
 │   ├── jobs/                    # Scheduling & Jobs feature components
+│   │   ├── MyJobsStrip.tsx      # Blue personalized strip — today's jobs, one-tap Start/Complete
+│   │   ├── JobCalendarView.tsx  # Week calendar, staff rows, drag-to-assign
+│   │   ├── JobListView.tsx      # Filterable table, overdue highlight, bulk-assign
+│   │   ├── JobDetailPanel.tsx   # Slide-in drawer — 4 tabs, milestone checklist
+│   │   └── NewJobModal.tsx      # Create job — milestone toggle + editable list, staff slider
 │   └── inventory/               # Assets & Inventory feature components
 │       ├── LowStockStrip.tsx    # Orange alert strip (matches MyJobsStrip pattern)
 │       ├── ReceiveStockModal.tsx # Receive stock + serial capture
@@ -104,7 +109,7 @@ Backend / Supabase
 |---|---|---|
 | `/dashboard` | §2 | Flagged items + KPIs + today's jobs |
 | `/leads` | §3 | Kanban pipeline + list view, draggable cards, detail side panel |
-| `/jobs` | §4 | Calendar + milestone tracking |
+| `/jobs` | §4 | Calendar (week, drag-to-assign) + List view (filter/sort/bulk-assign) + My Jobs strip + milestone tracking + job detail panel |
 | `/inbox` | §5 | Unified thread + Knowledge Base |
 | `/inventory` | §6 | Dual-mode Stock (bulk qty) / Serialized Assets view; low-stock strip; receive, transfer, PO draft; item detail panel with lifecycle + warranty |
 | `/analytics` | §7 | Pre-built reports + custom |
@@ -124,9 +129,26 @@ Key tokens:
 
 Utility classes in `globals.css`: `.btn`, `.btn-primary`, `.input`, `.badge`, `.card`, `.table`, `.kpi-card`, `.page-header`, etc.
 
-### Alert Strip Pattern
+### UI Pattern Rules
 
-Highlighted banners (e.g. `MyJobsStrip` in blue, `LowStockStrip` in orange) share the same visual pattern: gradient background, glassmorphic cards, pulsing dot, `::before`/`::after` decorative circles. Use this pattern for any page-level priority callout.
+**Alert Strip Pattern**  
+Highlighted banners (`MyJobsStrip` blue, `LowStockStrip` orange) share the same structure: gradient background, glassmorphic cards, pulsing dot, `::before`/`::after` decorative circles. Use this for any page-level priority callout.
+
+**Toggle Switches**  
+Never use CSS `:checked + sibling` selectors inside CSS Modules — class name hashing breaks compound selectors across DOM levels. All toggles must be `<button role="switch" aria-checked={state}>` with inline styles driven by React state:
+```tsx
+<button role="switch" aria-checked={on} onClick={() => setOn(v => !v)}>
+  <span style={{ background: on ? 'var(--primary)' : 'var(--border-strong)' }}>
+    <span style={{ transform: on ? 'translateX(18px)' : 'translateX(0)' }} />
+  </span>
+</button>
+```
+
+**Horizontal Sliders (staff/user pickers)**  
+Use a flex row with `overflow-x: auto` and `scroll-snap-type: x mandatory`. Each card uses `scroll-snap-align: start`. Selection state is driven by React (not CSS `:checked`) with inline style overrides for border/shadow.
+
+**Modal Centering**  
+Use `position: fixed; inset: 0; margin: auto; height: fit-content` instead of `top/left 50% + transform` — avoids animation jitter and works correctly with `max-height`.
 
 ---
 
