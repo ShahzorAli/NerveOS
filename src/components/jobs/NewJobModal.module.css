@@ -17,7 +17,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 620px;
+  width: 640px;
   max-width: calc(100vw - 32px);
   max-height: 90vh;
   background: var(--bg-card);
@@ -36,7 +36,7 @@
   to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
-/* ---- Header ---- */
+/* ── Header ── */
 .modalHeader {
   display: flex;
   align-items: center;
@@ -59,17 +59,8 @@
   flex-shrink: 0;
 }
 
-.modalTitle {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.modalSub {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 1px;
-}
+.modalTitle  { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.modalSub    { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
 
 .closeBtn {
   margin-left: auto;
@@ -82,10 +73,9 @@
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
-
 .closeBtn:hover { background: var(--bg-muted); color: var(--text-primary); }
 
-/* ---- Form ---- */
+/* ── Form ── */
 .form {
   display: flex;
   flex-direction: column;
@@ -102,121 +92,367 @@
   flex: 1;
 }
 
-/* ---- Milestone preview ---- */
-.milestonePreview {
-  padding: 12px;
-  background: var(--primary-light);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--primary-muted);
+/* ══════════════════════════════════════════
+   MILESTONES SECTION
+══════════════════════════════════════════ */
+.milestonesSection {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   margin-bottom: 4px;
-  animation: slideDown 0.15s ease;
 }
 
-@keyframes slideDown {
+.milestonesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: default;
+}
+
+.milestonesHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestonesIcon { font-size: 18px; }
+
+.milestonesLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.milestonesHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Toggle switch */
+.toggle { display: flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.toggleInput { display: none; }
+
+.toggleTrack {
+  width: 40px;
+  height: 22px;
+  background: var(--border-strong);
+  border-radius: 99px;
+  position: relative;
+  transition: background var(--transition-base);
+}
+
+.toggleInput:checked + .toggleTrack { background: var(--primary); }
+
+.toggleThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform var(--transition-base);
+}
+
+.toggleInput:checked + .toggleTrack .toggleThumb { transform: translateX(18px); }
+
+/* Milestone editor */
+.milestoneEditor {
+  border-top: 1px solid var(--border);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: expandDown 0.18s ease;
+}
+
+@keyframes expandDown {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.previewLabel {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-}
-
-.previewSteps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.previewStep {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--primary-muted);
-  border-radius: 99px;
+.emptyMilestones {
+  text-align: center;
+  padding: 12px;
   font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.stepNum {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* ---- Staff grid ---- */
-.staffGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.staffOption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  background: var(--bg-card);
-}
-
-.staffOption:hover {
-  border-color: var(--primary-muted);
-  background: var(--primary-light);
-}
-
-.staffChecked {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
-.staffAvatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.staffInfo { min-width: 0; }
-
-.staffName {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.staffRole {
-  font-size: 11px;
   color: var(--text-muted);
 }
 
-/* ---- Footer ---- */
+/* Milestone row */
+.milestoneRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.milestoneRow:hover {
+  background: var(--bg-muted);
+  border-color: var(--border);
+}
+
+.mRowNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mRowTitle {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: text;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mRowTitle:hover { background: rgba(37, 99, 235, 0.06); }
+
+.mRowPlaceholder { color: var(--text-muted); font-style: italic; font-size: 12px; }
+
+.mRowEditHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.milestoneRow:hover .mRowEditHint { opacity: 1; }
+
+.mRowInput {
+  flex: 1;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  height: auto !important;
+}
+
+.mRowMoveGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.mRowMove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 16px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all var(--transition-fast);
+  padding: 0;
+  line-height: 1;
+}
+
+.mRowMove:hover:not(:disabled) { background: var(--bg-muted); color: var(--text-primary); }
+.mRowMove:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.mRowRemove {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.mRowRemove:hover {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.addMilestoneBtn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 5px 12px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.addMilestoneBtn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-muted);
+}
+
+/* ══════════════════════════════════════════
+   ASSIGN TO — Horizontal staff slider
+══════════════════════════════════════════ */
+.assignSection {
+  margin-bottom: 4px;
+}
+
+.assignHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.assignLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.assignCount {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Horizontal scrollable track */
+.staffSlider {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  /* Snap to cards */
+  scroll-snap-type: x mandatory;
+}
+
+.staffSlider::-webkit-scrollbar         { height: 4px; }
+.staffSlider::-webkit-scrollbar-track   { background: transparent; }
+.staffSlider::-webkit-scrollbar-thumb   { background: var(--border-strong); border-radius: 99px; }
+
+/* Individual staff card */
+.staffCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  min-width: 110px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  scroll-snap-align: start;
+}
+
+.staffCard:hover {
+  border-color: var(--primary-muted);
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.staffCardSelected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Green tick badge */
+.staffTick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tickPop 0.15s ease;
+}
+
+@keyframes tickPop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.staffAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow var(--transition-fast);
+}
+
+.staffCardSelected .staffAvatar {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary);
+}
+
+.staffName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+.staffRole {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+/* ── Footer ── */
 .formFooter {
   display: flex;
   justify-content: flex-end;
