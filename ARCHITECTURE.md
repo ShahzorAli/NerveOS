@@ -41,18 +41,16 @@ src/
 │   │   ├── JobDetailPanel.tsx   # Slide-in drawer — 4 tabs, milestone checklist
 │   │   └── NewJobModal.tsx      # Create job — milestone toggle + editable list, staff slider
 │   └── inventory/               # Assets & Inventory feature components
-│       ├── LowStockStrip.tsx    # Orange alert strip (matches MyJobsStrip pattern)
-│       ├── ReceiveStockModal.tsx # Receive stock + serial capture
+│       ├── ReceiveStockModal.tsx # Receive stock + serial number entry
 │       ├── NewItemTypeModal.tsx  # Define item type (bulk vs serialized toggle)
-│       ├── TransferModal.tsx     # Move stock between locations
-│       ├── StockTable.tsx        # Bulk stock list view
-│       ├── SerializedTable.tsx   # Serialized asset list view
-│       └── ItemDetailPanel.tsx  # Slide-in detail: bulk history OR serial lifecycle
+│       ├── StockTable.tsx        # Bulk stock list view (On hand, reserved, available, threshold, price)
+│       ├── SerializedTable.tsx   # Serialized asset list view with total warranty
+│       └── ItemDetailPanel.tsx  # Slide-in detail: bulk history / serialized unit lifecycle & warranty
 │
 ├── hooks/                       # Custom React hooks — components call hooks, not fetch directly
 │   ├── useLeads.ts
 │   ├── useJobs.ts
-│   ├── useInventory.ts          # Exports: useInventory(), LOCATIONS, CATEGORIES, SERIAL_STATUS_CONFIG, WARRANTY_STATUS
+│   ├── useInventory.ts          # Exports: useInventory(), CATEGORIES, SERIAL_STATUS_CONFIG, fmtWarranty, fmtSerialWarranty
 │   └── useAuth.ts
 │
 ├── lib/
@@ -60,7 +58,7 @@ src/
 │   │   ├── client.ts            # ONE fetch wrapper — auth headers, error handling
 │   │   ├── leads.ts             # Thin wrappers per resource
 │   │   ├── jobs.ts
-│   │   └── inventory.ts         # receive, transfer, serials, PO, movements endpoints
+│   │   └── inventory.ts         # receive, serials, PO, movements endpoints
 │   └── supabase.ts              # Single Supabase client stub
 │
 ├── store/
@@ -111,7 +109,7 @@ Backend / Supabase
 | `/leads` | §3 | Kanban pipeline + list view, draggable cards, detail side panel |
 | `/jobs` | §4 | Calendar (week, drag-to-assign) + List view (filter/sort/bulk-assign) + My Jobs strip + milestone tracking + job detail panel |
 | `/inbox` | §5 | Unified thread + Knowledge Base |
-| `/inventory` | §6 | Dual-mode Stock (bulk qty) / Serialized Assets view; low-stock strip; receive, transfer, PO draft; item detail panel with lifecycle + warranty |
+| `/inventory` | §6 | Dual-mode Stock (bulk qty) / Serialized Assets view; receive stock modal; item detail panel with lifecycle & total warranty |
 | `/analytics` | §7 | Pre-built reports + custom |
 | `/settings` | §8 | Tabbed admin area |
 

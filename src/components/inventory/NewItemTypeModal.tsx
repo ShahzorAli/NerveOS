@@ -47,7 +47,6 @@ export function NewItemTypeModal({ onClose, onSubmit }: NewItemTypeModalProps) {
       serialTracked,
       defaultWarrantyMonths: serialTracked ? parseInt(warrantyMonths) : undefined,
       supplier: supplier.trim() || undefined,
-      location: 'warehouse',
     });
     onClose();
   }

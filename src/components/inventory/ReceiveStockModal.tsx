@@ -2,7 +2,6 @@
 
 import { useState, useRef } from 'react';
 import type { InventoryItem } from '@/types';
-import { LOCATIONS, CATEGORIES } from '@/hooks/useInventory';
 import styles from './ReceiveStockModal.module.css';
 
 interface ReceiveStockModalProps {
@@ -129,7 +128,7 @@ export function ReceiveStockModal({ items, onClose, onSubmit }: ReceiveStockModa
               <div className={styles.selectedInfo}>
                 <span>📦 {selectedItem.stockQuantity} currently on hand · threshold {selectedItem.lowStockThreshold}</span>
                 {selectedItem.serialTracked && (
-                  <span className={styles.serialBadge} style={{ marginLeft: 8 }}>Serialized — requires serial numbers</span>
+                  <span className={styles.serialBadge} style={{ marginLeft: 8 }}>Serialized — enter serial numbers below</span>
                 )}
               </div>
             )}
@@ -185,7 +184,7 @@ export function ReceiveStockModal({ items, onClose, onSubmit }: ReceiveStockModa
                 <span className={styles.serialTitle}>
                   🔖 Serial Numbers ({quantity} required)
                 </span>
-                <span className={styles.serialHint}>One per unit — scan or type</span>
+                <span className={styles.serialHint}>One per unit</span>
               </div>
 
               <div className={styles.serialList}>
@@ -199,18 +198,6 @@ export function ReceiveStockModal({ items, onClose, onSubmit }: ReceiveStockModa
                       onChange={e => handleSerialChange(idx, e.target.value)}
                       id={`receive-serial-${idx}`}
                     />
-                    <button
-                      type="button"
-                      className={styles.scanBtn}
-                      title="Scan barcode/QR"
-                      onClick={() => {
-                        // Placeholder — barcode scan integration
-                        const fake = `SN-${Date.now()}-${idx}`;
-                        handleSerialChange(idx, fake);
-                      }}
-                    >
-                      📷
-                    </button>
                   </div>
                 ))}
               </div>

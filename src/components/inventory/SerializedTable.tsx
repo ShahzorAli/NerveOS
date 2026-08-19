@@ -1,7 +1,7 @@
 'use client';
 
 import type { SerializedAsset } from '@/types';
-import { SERIAL_STATUS_CONFIG, WARRANTY_STATUS, LOCATIONS } from '@/hooks/useInventory';
+import { SERIAL_STATUS_CONFIG, fmtSerialWarranty } from '@/hooks/useInventory';
 import styles from './SerializedTable.module.css';
 
 interface SerializedTableProps {
@@ -12,10 +12,6 @@ interface SerializedTableProps {
 function fmtDate(iso?: string) {
   if (!iso) return '—';
   return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
-function locationLabel(loc: string) {
-  return LOCATIONS.find(l => l.value === loc)?.label ?? loc;
 }
 
 export function SerializedTable({ assets, onRowClick }: SerializedTableProps) {
@@ -37,18 +33,17 @@ export function SerializedTable({ assets, onRowClick }: SerializedTableProps) {
             <th>Serial Number</th>
             <th>Item Type</th>
             <th>Status</th>
-            <th>Location</th>
             <th>Assigned To</th>
             <th>Received</th>
             <th>Installed</th>
-            <th>Warranty</th>
+            <th>Total Warranty</th>
           </tr>
         </thead>
         <tbody>
           {assets.map(asset => {
             const statusCfg = SERIAL_STATUS_CONFIG[asset.status];
-            const warrantyCfg = WARRANTY_STATUS(asset.warrantyExpiry);
             const isFaulty = asset.status === 'returned_faulty';
+            const warrantyStr = fmtSerialWarranty(asset.receivedAt, asset.warrantyExpiry);
 
             return (
               <tr
@@ -70,9 +65,6 @@ export function SerializedTable({ assets, onRowClick }: SerializedTableProps) {
                   <span className={`badge ${statusCfg.cls}`}>{statusCfg.label}</span>
                 </td>
                 <td>
-                  <span className={styles.location}>{locationLabel(asset.location)}</span>
-                </td>
-                <td>
                   {asset.jobTitle || asset.customerName ? (
                     <div>
                       {asset.jobTitle && <div className={styles.jobTitle}>{asset.jobTitle}</div>}
@@ -85,14 +77,7 @@ export function SerializedTable({ assets, onRowClick }: SerializedTableProps) {
                 <td className={styles.date}>{fmtDate(asset.receivedAt)}</td>
                 <td className={styles.date}>{fmtDate(asset.installedAt)}</td>
                 <td>
-                  {asset.warrantyExpiry ? (
-                    <div>
-                      <span className={`badge ${warrantyCfg.cls}`}>{warrantyCfg.label}</span>
-                      <div className={styles.warrantyDate}>{fmtDate(asset.warrantyExpiry)}</div>
-                    </div>
-                  ) : (
-                    <span className="badge badge-slate">N/A</span>
-                  )}
+                  <span className={styles.warranty}>{warrantyStr}</span>
                 </td>
               </tr>
             );

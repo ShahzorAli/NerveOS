@@ -3,7 +3,6 @@ import type {
   InventoryItem,
   SerializedAsset,
   StockMovement,
-  InventoryTransfer,
   PurchaseOrder,
   PaginatedResponse,
 } from '@/types';
@@ -13,16 +12,14 @@ import type {
 export async function getInventory(params?: {
   category?: string;
   status?: string;
-  location?: string;
   serialTracked?: boolean;
   page?: number;
 }): Promise<PaginatedResponse<InventoryItem>> {
   const query = new URLSearchParams();
-  if (params?.category)     query.set('category', params.category);
-  if (params?.status)       query.set('status', params.status);
-  if (params?.location)     query.set('location', params.location);
+  if (params?.category) query.set('category', params.category);
+  if (params?.status) query.set('status', params.status);
   if (params?.serialTracked !== undefined) query.set('serialTracked', String(params.serialTracked));
-  if (params?.page)         query.set('page', String(params.page));
+  if (params?.page) query.set('page', String(params.page));
   return apiClient<PaginatedResponse<InventoryItem>>(`/inventory?${query}`);
 }
 
@@ -40,7 +37,6 @@ export async function receiveStock(params: {
   itemId: string;
   quantity: number;
   supplier: string;
-  costPerUnit: number;
   serialNumbers?: string[];
 }): Promise<{ item: InventoryItem; serials: SerializedAsset[] }> {
   return apiClient('/inventory/receive', { method: 'POST', body: params });
@@ -51,23 +47,15 @@ export async function receiveStock(params: {
 export async function getSerializedAssets(params?: {
   itemId?: string;
   status?: string;
-  warrantyStatus?: 'active' | 'expiring_soon' | 'expired';
 }): Promise<PaginatedResponse<SerializedAsset>> {
   const query = new URLSearchParams();
-  if (params?.itemId)         query.set('itemId', params.itemId);
-  if (params?.status)         query.set('status', params.status);
-  if (params?.warrantyStatus) query.set('warrantyStatus', params.warrantyStatus);
+  if (params?.itemId) query.set('itemId', params.itemId);
+  if (params?.status) query.set('status', params.status);
   return apiClient<PaginatedResponse<SerializedAsset>>(`/inventory/serials?${query}`);
 }
 
 export async function updateSerializedAsset(id: string, data: Partial<SerializedAsset>): Promise<SerializedAsset> {
   return apiClient<SerializedAsset>(`/inventory/serials/${id}`, { method: 'PATCH', body: data });
-}
-
-// ---- Transfers ----
-
-export async function transferStock(data: InventoryTransfer): Promise<StockMovement> {
-  return apiClient<StockMovement>('/inventory/transfers', { method: 'POST', body: data });
 }
 
 // ---- Movements / History ----

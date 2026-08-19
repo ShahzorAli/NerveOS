@@ -3,20 +3,20 @@
 import { useState } from 'react';
 import type { InventoryItem, SerializedAsset, StockMovement } from '@/types';
 import {
-  SERIAL_STATUS_CONFIG, WARRANTY_STATUS, LOCATIONS,
+  SERIAL_STATUS_CONFIG,
+  fmtWarranty,
+  fmtSerialWarranty,
 } from '@/hooks/useInventory';
 import styles from './ItemDetailPanel.module.css';
 
 interface ItemDetailPanelProps {
-  // Pass exactly one of item (bulk detail) or serial (serialized detail)
   item?: InventoryItem;
   serial?: SerializedAsset;
   movements: StockMovement[];
-  allSerials: SerializedAsset[]; // all serials for this item (used in bulk view)
+  allSerials: SerializedAsset[];
   onClose: () => void;
   onAdjustQty: (itemId: string, delta: number, reason: string) => void;
   onMarkFaulty: (serialId: string, notes: string) => void;
-  onTransfer: (item: InventoryItem) => void;
   onReceive: (item: InventoryItem) => void;
 }
 
@@ -37,7 +37,6 @@ function formatCurrency(cents: number) {
 
 const MOVEMENT_ICONS: Record<string, string> = {
   receive:  '📥',
-  transfer: '🔄',
   reserve:  '🔒',
   install:  '🔧',
   adjust:   '✏️',
@@ -46,7 +45,7 @@ const MOVEMENT_ICONS: Record<string, string> = {
 
 export function ItemDetailPanel({
   item, serial, movements, allSerials,
-  onClose, onAdjustQty, onMarkFaulty, onTransfer, onReceive,
+  onClose, onAdjustQty, onMarkFaulty, onReceive,
 }: ItemDetailPanelProps) {
   const [tab, setTab] = useState<'overview' | 'history' | 'serials'>('overview');
   const [adjDelta, setAdjDelta] = useState('');
@@ -55,9 +54,8 @@ export function ItemDetailPanel({
   const [faultyNotes, setFaultyNotes] = useState('');
   const [showFaulty, setShowFaulty] = useState(false);
 
-  const warrantyCfg = serial ? WARRANTY_STATUS(serial.warrantyExpiry) : null;
-  const statusCfg   = serial ? SERIAL_STATUS_CONFIG[serial.status] : null;
-  const isSerial    = !!serial;
+  const statusCfg = serial ? SERIAL_STATUS_CONFIG[serial.status] : null;
+  const isSerial  = !!serial;
 
   function handleAdjust() {
     if (!item) return;
@@ -97,9 +95,9 @@ export function ItemDetailPanel({
             {isSerial && statusCfg && (
               <span className={`badge ${statusCfg.cls}`}>{statusCfg.label}</span>
             )}
-            {isSerial && warrantyCfg && (
-              <span className={`badge ${warrantyCfg.cls}`}>
-                {serial!.warrantyExpiry ? `Warranty: ${warrantyCfg.label}` : 'No Warranty'}
+            {isSerial && serial?.warrantyExpiry && (
+              <span className="badge badge-slate">
+                Warranty: {fmtSerialWarranty(serial.receivedAt, serial.warrantyExpiry)}
               </span>
             )}
             {!isSerial && item && (
@@ -165,12 +163,6 @@ export function ItemDetailPanel({
 
                   <div className={styles.infoList}>
                     <div className={styles.infoRow}>
-                      <span className={styles.infoKey}>Location</span>
-                      <span className={styles.infoVal}>
-                        {LOCATIONS.find(l => l.value === item.location)?.label ?? item.location}
-                      </span>
-                    </div>
-                    <div className={styles.infoRow}>
                       <span className={styles.infoKey}>Unit Price</span>
                       <span className={styles.infoVal}>{formatCurrency(item.unitPrice)}</span>
                     </div>
@@ -186,9 +178,9 @@ export function ItemDetailPanel({
                     )}
                     {item.serialTracked && item.defaultWarrantyMonths && (
                       <div className={styles.infoRow}>
-                        <span className={styles.infoKey}>Default Warranty</span>
+                        <span className={styles.infoKey}>Total Warranty</span>
                         <span className={styles.infoVal}>
-                          {item.defaultWarrantyMonths} months ({Math.round(item.defaultWarrantyMonths / 12)} years)
+                          {fmtWarranty(item.defaultWarrantyMonths)}
                         </span>
                       </div>
                     )}
@@ -245,12 +237,9 @@ export function ItemDetailPanel({
                     </div>
                   )}
 
-                  {/* Quick actions */}
+                  {/* Quick action */}
                   <div className={styles.quickActions}>
-                    <button className="btn btn-secondary" onClick={() => onTransfer(item)} id={`detail-transfer-${item.id}`}>
-                      ⇄ Transfer
-                    </button>
-                    <button className="btn btn-primary" onClick={() => onReceive(item)} id={`detail-receive-${item.id}`}>
+                    <button className="btn btn-primary" style={{ width: '100%' }} onClick={() => onReceive(item)} id={`detail-receive-${item.id}`}>
                       📥 Receive Stock
                     </button>
                   </div>
@@ -295,17 +284,11 @@ export function ItemDetailPanel({
                   </div>
 
                   <div className={styles.infoList}>
-                    <div className={styles.infoRow}>
-                      <span className={styles.infoKey}>Location</span>
-                      <span className={styles.infoVal}>
-                        {LOCATIONS.find(l => l.value === serial.location)?.label ?? serial.location}
-                      </span>
-                    </div>
                     {serial.warrantyExpiry && (
                       <div className={styles.infoRow}>
-                        <span className={styles.infoKey}>Warranty Expiry</span>
-                        <span className={styles.infoVal} style={{ color: warrantyCfg?.cls.includes('red') ? 'var(--red)' : 'var(--text-primary)' }}>
-                          {fmtDate(serial.warrantyExpiry)}
+                        <span className={styles.infoKey}>Total Warranty</span>
+                        <span className={styles.infoVal}>
+                          {fmtSerialWarranty(serial.receivedAt, serial.warrantyExpiry)}
                         </span>
                       </div>
                     )}
@@ -389,8 +372,6 @@ export function ItemDetailPanel({
                         <span className={styles.historyType}>{m.type.charAt(0).toUpperCase() + m.type.slice(1)}</span>
                         {' '}
                         <span className={styles.historyQty}>{m.quantity}</span>
-                        {m.fromLocation && <span className={styles.historyLoc}> from {LOCATIONS.find(l => l.value === m.fromLocation)?.label ?? m.fromLocation}</span>}
-                        {m.toLocation && <span className={styles.historyLoc}> → {LOCATIONS.find(l => l.value === m.toLocation)?.label ?? m.toLocation}</span>}
                       </div>
                       {m.supplier && <div className={styles.historyMeta}>Supplier: {m.supplier}</div>}
                       {m.reason && <div className={styles.historyMeta}>{m.reason}</div>}
@@ -411,15 +392,14 @@ export function ItemDetailPanel({
               ) : (
                 allSerials.map(s => {
                   const sc = SERIAL_STATUS_CONFIG[s.status];
-                  const wc = WARRANTY_STATUS(s.warrantyExpiry);
                   return (
                     <div key={s.id} className={styles.serialItem}>
                       <div className={styles.serialNumber}>{s.serialNumber}</div>
                       <div className={styles.serialMeta}>
                         <span className={`badge ${sc.cls}`} style={{ fontSize: 10 }}>{sc.label}</span>
                         {s.warrantyExpiry && (
-                          <span className={`badge ${wc.cls}`} style={{ fontSize: 10 }}>
-                            Warranty: {wc.label}
+                          <span className="badge badge-slate" style={{ fontSize: 10 }}>
+                            Warranty: {fmtSerialWarranty(s.receivedAt, s.warrantyExpiry)}
                           </span>
                         )}
                         {s.jobTitle && <span className={styles.serialJob}>{s.jobTitle}</span>}

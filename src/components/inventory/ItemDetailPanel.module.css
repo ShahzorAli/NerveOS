@@ -395,9 +395,6 @@
   font-weight: 600;
 }
 
-.historyLoc {
-  color: var(--text-secondary);
-}
 
 .historyMeta {
   font-size: 12px;

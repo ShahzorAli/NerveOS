@@ -1,31 +1,25 @@
 'use client';
 
-import type { InventoryItem, StockLocation } from '@/types';
-import { LOCATIONS } from '@/hooks/useInventory';
+import type { InventoryItem } from '@/types';
 import styles from './StockTable.module.css';
 
 interface StockTableProps {
   items: InventoryItem[];
   onRowClick: (item: InventoryItem) => void;
-  onTransfer: (item: InventoryItem) => void;
   onReceive: (item: InventoryItem) => void;
 }
 
 const STATUS_CONFIG = {
-  in_stock:     { label: 'In Stock',    cls: 'badge-green'  },
-  low_stock:    { label: 'Low Stock',   cls: 'badge-amber'  },
+  in_stock:     { label: 'In Stock',     cls: 'badge-green' },
+  low_stock:    { label: 'Low Stock',    cls: 'badge-amber' },
   out_of_stock: { label: 'Out of Stock', cls: 'badge-red'   },
 };
-
-function locationLabel(loc: StockLocation) {
-  return LOCATIONS.find(l => l.value === loc)?.label ?? loc;
-}
 
 function formatCurrency(cents: number) {
   return '$' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 0 });
 }
 
-export function StockTable({ items, onRowClick, onTransfer, onReceive }: StockTableProps) {
+export function StockTable({ items, onRowClick, onReceive }: StockTableProps) {
   if (items.length === 0) {
     return (
       <div className="empty-state">
@@ -46,7 +40,6 @@ export function StockTable({ items, onRowClick, onTransfer, onReceive }: StockTa
             <th>On Hand</th>
             <th>Reserved</th>
             <th>Available</th>
-            <th>Location</th>
             <th>Threshold</th>
             <th>Unit Price</th>
             <th>Status</th>
@@ -95,9 +88,6 @@ export function StockTable({ items, onRowClick, onTransfer, onReceive }: StockTa
                   </span>
                 </td>
                 <td>
-                  <span className={styles.location}>{locationLabel(item.location)}</span>
-                </td>
-                <td>
                   <span className={styles.threshold}>{item.lowStockThreshold}</span>
                 </td>
                 <td className={styles.price}>{formatCurrency(item.unitPrice)}</td>
@@ -106,19 +96,11 @@ export function StockTable({ items, onRowClick, onTransfer, onReceive }: StockTa
                   <div className={styles.actions} onClick={e => e.stopPropagation()}>
                     <button
                       className="btn btn-ghost btn-sm"
-                      onClick={() => onTransfer(item)}
-                      id={`transfer-btn-${item.id}`}
-                      title="Transfer"
-                    >
-                      ⇄
-                    </button>
-                    <button
-                      className="btn btn-ghost btn-sm"
                       onClick={() => onReceive(item)}
                       id={`receive-quick-btn-${item.id}`}
-                      title="Receive"
+                      title="Receive Stock"
                     >
-                      +
+                      + Receive
                     </button>
                   </div>
                 </td>

@@ -60,16 +60,6 @@
   color: var(--text-muted);
 }
 
-.location {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--text-secondary);
-  background: var(--bg-muted);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-}
 
 .threshold {
   font-size: 12px;

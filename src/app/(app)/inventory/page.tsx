@@ -1,14 +1,12 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { useInventory, LOCATIONS, CATEGORIES, SERIAL_STATUS_CONFIG, WARRANTY_STATUS } from '@/hooks/useInventory';
+import { useInventory, CATEGORIES, SERIAL_STATUS_CONFIG } from '@/hooks/useInventory';
 import { useAppStore } from '@/store/useAppStore';
-import type { InventoryItem, SerializedAsset, StockLocation } from '@/types';
+import type { InventoryItem, SerializedAsset } from '@/types';
 
-import { LowStockStrip }     from '@/components/inventory/LowStockStrip';
 import { ReceiveStockModal } from '@/components/inventory/ReceiveStockModal';
 import { NewItemTypeModal }  from '@/components/inventory/NewItemTypeModal';
-import { TransferModal }     from '@/components/inventory/TransferModal';
 import { ItemDetailPanel }   from '@/components/inventory/ItemDetailPanel';
 import { StockTable }        from '@/components/inventory/StockTable';
 import { SerializedTable }   from '@/components/inventory/SerializedTable';
@@ -25,8 +23,8 @@ function formatCurrency(cents: number) {
 export default function InventoryPage() {
   const {
     items, serials, lowStockItems, totalValue,
-    addItemType, receiveStock, transferStock, adjustQuantity, markSerialFaulty,
-    getItemMovements, getItemSerials, draftPurchaseOrder,
+    addItemType, receiveStock, adjustQuantity, markSerialFaulty,
+    getItemMovements, getItemSerials,
   } = useInventory();
   const { addToast } = useAppStore();
 
@@ -34,34 +32,31 @@ export default function InventoryPage() {
   const [view, setView] = useState<View>('stock');
 
   // ---- Filters ----
-  const [search, setSearch]       = useState('');
-  const [filterCat, setFilterCat] = useState('');
-  const [filterLoc, setFilterLoc] = useState<StockLocation | ''>('');
+  const [search, setSearch]             = useState('');
+  const [filterCat, setFilterCat]       = useState('');
   const [filterStatus, setFilterStatus] = useState('');
-  const [filterWarranty, setFilterWarranty] = useState('');
-  const [sortKey, setSortKey]     = useState<SortKey>('low_stock_first');
+  const [sortKey, setSortKey]           = useState<SortKey>('low_stock_first');
 
   // ---- Modal / panel state ----
-  const [showReceive, setShowReceive]   = useState(false);
-  const [showNewType, setShowNewType]   = useState(false);
-  const [showTransfer, setShowTransfer] = useState(false);
-  const [preselectedTransferItem, setPreselectedTransferItem] = useState<string | undefined>();
-  const [preselectedReceiveItem, setPreselectedReceiveItem]   = useState<string | undefined>();
+  const [showReceive, setShowReceive]                     = useState(false);
+  const [showNewType, setShowNewType]                     = useState(false);
+  const [preselectedReceiveItem, setPreselectedReceiveItem] = useState<string | undefined>();
 
-  const [selectedItem,   setSelectedItem]   = useState<InventoryItem | null>(null);
+  const [selectedItem, setSelectedItem]     = useState<InventoryItem | null>(null);
   const [selectedSerial, setSelectedSerial] = useState<SerializedAsset | null>(null);
 
   // ---- Filtered & sorted items (Stock view) ----
   const filteredItems = useMemo(() => {
     let list = [...items];
 
-    if (search)       list = list.filter(i =>
-      i.name.toLowerCase().includes(search.toLowerCase()) ||
-      i.sku.toLowerCase().includes(search.toLowerCase()) ||
-      i.category.toLowerCase().includes(search.toLowerCase())
-    );
+    if (search) {
+      list = list.filter(i =>
+        i.name.toLowerCase().includes(search.toLowerCase()) ||
+        i.sku.toLowerCase().includes(search.toLowerCase()) ||
+        i.category.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
     if (filterCat)    list = list.filter(i => i.category === filterCat);
-    if (filterLoc)    list = list.filter(i => i.location === filterLoc);
     if (filterStatus) list = list.filter(i => i.status === filterStatus);
 
     if (sortKey === 'low_stock_first') {
@@ -74,65 +69,38 @@ export default function InventoryPage() {
     }
 
     return list;
-  }, [items, search, filterCat, filterLoc, filterStatus, sortKey]);
+  }, [items, search, filterCat, filterStatus, sortKey]);
 
   // ---- Filtered serials (Serialized view) ----
   const filteredSerials = useMemo(() => {
     let list = [...serials];
 
-    if (search)        list = list.filter(s =>
-      s.serialNumber.toLowerCase().includes(search.toLowerCase()) ||
-      s.itemName.toLowerCase().includes(search.toLowerCase()) ||
-      (s.customerName?.toLowerCase() ?? '').includes(search.toLowerCase()) ||
-      (s.jobTitle?.toLowerCase() ?? '').includes(search.toLowerCase())
-    );
-    if (filterCat)     list = list.filter(s => s.itemCategory === filterCat);
-    if (filterLoc)     list = list.filter(s => s.location === filterLoc);
-    if (filterStatus)  list = list.filter(s => s.status === filterStatus);
-    if (filterWarranty) {
-      list = list.filter(s => {
-        const wc = WARRANTY_STATUS(s.warrantyExpiry);
-        if (filterWarranty === 'active')        return wc.label === 'Active';
-        if (filterWarranty === 'expiring_soon') return wc.label === 'Expiring Soon';
-        if (filterWarranty === 'expired')       return wc.label === 'Expired';
-        return true;
-      });
-    }
-
-    return list;
-  }, [serials, search, filterCat, filterLoc, filterStatus, filterWarranty]);
-
-  // ---- KPI counts ----
-  const kpiSerialCount  = serials.length;
-  const kpiLowCount     = lowStockItems.filter(i => i.status === 'low_stock').length;
-  const kpiOutCount     = lowStockItems.filter(i => i.status === 'out_of_stock').length;
-
-  // ---- Handlers ----
-  function handleCreatePO(item: InventoryItem) {
-    const po = draftPurchaseOrder(item.id);
-    if (po) {
-      addToast(
-        `PO drafted: ${po.quantity}× ${po.itemName} from ${po.supplier ?? 'supplier'}`,
-        'success',
+    if (search) {
+      list = list.filter(s =>
+        s.serialNumber.toLowerCase().includes(search.toLowerCase()) ||
+        s.itemName.toLowerCase().includes(search.toLowerCase()) ||
+        (s.customerName?.toLowerCase() ?? '').includes(search.toLowerCase()) ||
+        (s.jobTitle?.toLowerCase() ?? '').includes(search.toLowerCase()),
       );
     }
-  }
+    if (filterCat)    list = list.filter(s => s.itemCategory === filterCat);
+    if (filterStatus) list = list.filter(s => s.status === filterStatus);
 
+    return list;
+  }, [serials, search, filterCat, filterStatus]);
+
+  // ---- KPI counts ----
+  const kpiSerialCount = serials.length;
+  const kpiLowCount    = lowStockItems.filter(i => i.status === 'low_stock').length;
+  const kpiOutCount    = lowStockItems.filter(i => i.status === 'out_of_stock').length;
+
+  // ---- Handlers ----
   function handleReceiveSubmit(
-    itemId: string, qty: number, supplier: string, cost: number, sn: string[],
+    itemId: string, qty: number, supplier: string, _cost: number, sn: string[],
   ) {
-    receiveStock(itemId, qty, supplier, cost, sn);
+    receiveStock(itemId, qty, supplier, sn);
     const item = items.find(i => i.id === itemId);
-    addToast(`${qty}× ${item?.name ?? 'item'} received into warehouse`, 'success');
-  }
-
-  function handleTransferSubmit(
-    itemId: string, qty: number, from: StockLocation, to: StockLocation, sns: string[],
-  ) {
-    transferStock(itemId, qty, from, to, sns);
-    const fromLabel = LOCATIONS.find(l => l.value === from)?.label ?? from;
-    const toLabel   = LOCATIONS.find(l => l.value === to)?.label ?? to;
-    addToast(`${qty} unit${qty !== 1 ? 's' : ''} transferred: ${fromLabel} → ${toLabel}`, 'success');
+    addToast(`${qty}× ${item?.name ?? 'item'} received into stock`, 'success');
   }
 
   function handleAdjustQty(itemId: string, delta: number, reason: string) {
@@ -142,16 +110,10 @@ export default function InventoryPage() {
 
   function handleMarkFaulty(serialId: string, notes: string) {
     markSerialFaulty(serialId, notes);
-    addToast('Unit marked as faulty and returned to warehouse', 'info');
-  }
-
-  function openTransferFor(item: InventoryItem) {
-    setPreselectedTransferItem(item.id);
-    setShowTransfer(true);
+    addToast('Unit marked as faulty/returned', 'info');
   }
 
   function openReceiveFor(item: InventoryItem) {
-    // Pre-open receive modal with this item pre-selected
     setPreselectedReceiveItem(item.id);
     setShowReceive(true);
   }
@@ -159,12 +121,10 @@ export default function InventoryPage() {
   function clearFilters() {
     setSearch('');
     setFilterCat('');
-    setFilterLoc('');
     setFilterStatus('');
-    setFilterWarranty('');
   }
 
-  const hasActiveFilter = !!(search || filterCat || filterLoc || filterStatus || filterWarranty);
+  const hasActiveFilter = Boolean(search || filterCat || filterStatus);
 
   return (
     <div>
@@ -218,9 +178,6 @@ export default function InventoryPage() {
         </div>
       </div>
 
-      {/* Low-stock alert strip */}
-      <LowStockStrip items={lowStockItems} onCreatePO={handleCreatePO} />
-
       {/* View toggle + Filter bar */}
       <div className={styles.controlBar}>
         {/* View toggle */}
@@ -263,17 +220,6 @@ export default function InventoryPage() {
             {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
 
-          <select
-            className="input"
-            value={filterLoc}
-            onChange={e => setFilterLoc(e.target.value as StockLocation | '')}
-            style={{ width: 140 }}
-            id="filter-location"
-          >
-            <option value="">All Locations</option>
-            {LOCATIONS.map(l => <option key={l.value} value={l.value}>{l.label}</option>)}
-          </select>
-
           {view === 'stock' && (
             <select
               className="input"
@@ -290,32 +236,18 @@ export default function InventoryPage() {
           )}
 
           {view === 'serialized' && (
-            <>
-              <select
-                className="input"
-                value={filterStatus}
-                onChange={e => setFilterStatus(e.target.value)}
-                style={{ width: 140 }}
-                id="filter-serial-status"
-              >
-                <option value="">All Status</option>
-                {Object.entries(SERIAL_STATUS_CONFIG).map(([k, v]) => (
-                  <option key={k} value={k}>{v.label}</option>
-                ))}
-              </select>
-              <select
-                className="input"
-                value={filterWarranty}
-                onChange={e => setFilterWarranty(e.target.value)}
-                style={{ width: 150 }}
-                id="filter-warranty"
-              >
-                <option value="">All Warranty</option>
-                <option value="active">Active</option>
-                <option value="expiring_soon">Expiring Soon</option>
-                <option value="expired">Expired</option>
-              </select>
-            </>
+            <select
+              className="input"
+              value={filterStatus}
+              onChange={e => setFilterStatus(e.target.value)}
+              style={{ width: 140 }}
+              id="filter-serial-status"
+            >
+              <option value="">All Status</option>
+              {Object.entries(SERIAL_STATUS_CONFIG).map(([k, v]) => (
+                <option key={k} value={k}>{v.label}</option>
+              ))}
+            </select>
           )}
 
           {view === 'stock' && (
@@ -348,20 +280,12 @@ export default function InventoryPage() {
               ? `${filteredItems.length} item${filteredItems.length !== 1 ? 's' : ''}`
               : `${filteredSerials.length} unit${filteredSerials.length !== 1 ? 's' : ''}`}
           </div>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={() => { setPreselectedTransferItem(undefined); setShowTransfer(true); }}
-            id="transfer-btn"
-          >
-            ⇄ Transfer Stock
-          </button>
         </div>
 
         {view === 'stock' ? (
           <StockTable
             items={filteredItems}
             onRowClick={setSelectedItem}
-            onTransfer={openTransferFor}
             onReceive={openReceiveFor}
           />
         ) : (
@@ -391,29 +315,18 @@ export default function InventoryPage() {
         />
       )}
 
-      {showTransfer && (
-        <TransferModal
-          items={items}
-          serials={serials}
-          preselectedItemId={preselectedTransferItem}
-          onClose={() => { setShowTransfer(false); setPreselectedTransferItem(undefined); }}
-          onSubmit={handleTransferSubmit}
-        />
-      )}
-
       {/* ---- Detail Panel ---- */}
       {(selectedItem || selectedSerial) && (
         <ItemDetailPanel
           item={selectedItem ?? undefined}
           serial={selectedSerial ?? undefined}
           movements={getItemMovements(
-            selectedItem?.id ?? selectedSerial?.itemId ?? ''
+            selectedItem?.id ?? selectedSerial?.itemId ?? '',
           )}
           allSerials={selectedItem ? getItemSerials(selectedItem.id) : []}
           onClose={() => { setSelectedItem(null); setSelectedSerial(null); }}
           onAdjustQty={handleAdjustQty}
           onMarkFaulty={handleMarkFaulty}
-          onTransfer={item => { setSelectedItem(null); openTransferFor(item); }}
           onReceive={item => { setSelectedItem(null); openReceiveFor(item); }}
         />
       )}

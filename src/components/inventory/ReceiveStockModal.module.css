@@ -235,21 +235,6 @@
   background: #fff;
 }
 
-.scanBtn {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #FDE68A;
-  background: #fff;
-  font-size: 16px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background var(--transition-fast);
-}
-.scanBtn:hover { background: #FFFBEB; }
 
 .serialWarning {
   font-size: 11px;
