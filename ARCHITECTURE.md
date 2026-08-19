@@ -95,7 +95,7 @@ Backend / Supabase
 | Route | Blueprint Section | Description |
 |---|---|---|
 | `/dashboard` | §2 | Flagged items + KPIs + today's jobs |
-| `/leads` | §3 | Kanban pipeline + list view |
+| `/leads` | §3 | Kanban pipeline + list view, draggable cards, detail side panel |
 | `/jobs` | §4 | Calendar + milestone tracking |
 | `/inbox` | §5 | Unified thread + Knowledge Base |
 | `/inventory` | §6 | Stock table + PO drafting |

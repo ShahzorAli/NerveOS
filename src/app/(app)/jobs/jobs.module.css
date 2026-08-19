@@ -1,40 +1,67 @@
-.jobList { display: flex; flex-direction: column; gap: 12px; }
+.page {
+  display: flex;
+  flex-direction: column;
+}
 
-.jobCard {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
+/* ---- KPI row ---- */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpiCard {
+  position: relative;
   transition: box-shadow var(--transition-fast);
 }
-.jobCard:hover { box-shadow: var(--shadow-md); }
 
-.jobHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.jobTitle { font-size: 15px; font-weight: 600; color: var(--text-primary); }
-.jobMeta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-.jobRight { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.kpiCard:hover { box-shadow: var(--shadow-md); }
 
-.progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.progressTrack { flex: 1; height: 6px; background: var(--bg-muted); border-radius: 99px; overflow: hidden; }
-.progressFill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.6s ease; }
-.progressLabel { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.kpiWarning { border-color: var(--amber) !important; }
+.kpiDanger  { border-color: var(--red) !important; }
 
-.milestones { display: flex; flex-wrap: wrap; gap: 6px; }
-.milestone {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+.kpiSub {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- Overdue chip in subtitle ---- */
+.overdueChip {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ---- View toggle ---- */
+.viewToggle {
+  display: flex;
   border: 1px solid var(--border);
-  border-radius: 99px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   background: var(--bg-card);
-  font-size: 12px;
+}
+
+.toggleBtn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-secondary);
+  background: transparent;
+  border: none;
   cursor: pointer;
   transition: all var(--transition-fast);
+  white-space: nowrap;
 }
-.milestone:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-.milestone.done { background: var(--green-light); border-color: var(--green-light); color: var(--green-text); cursor: default; }
-.mDot { width: 16px; height: 16px; border-radius: 50%; background: currentColor; color: white; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.milestone:not(.done) .mDot { background: var(--border-strong); color: var(--text-muted); }
-.mTitle {}
+
+.toggleBtn:hover { background: var(--bg-muted); color: var(--text-primary); }
+
+.toggleActive {
+  background: var(--primary);
+  color: #fff;
+}
+
+.toggleActive:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}

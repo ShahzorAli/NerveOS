@@ -1,0 +1,277 @@
+.wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* ---- Week nav ---- */
+.weekNav {
+  display: flex;
+  gap: 4px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.dayBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 60px;
+  position: relative;
+}
+
+.dayBtn:hover { background: var(--bg-muted); }
+
+.dayToday .dayNum {
+  background: var(--primary);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dayActive {
+  background: var(--primary-light);
+  border-color: var(--primary-muted);
+}
+
+.dayName {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.dayNum {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dayDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ---- Unassigned banner ---- */
+.unassignedBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--amber-light);
+  border-bottom: 1px solid #FDE68A;
+  font-size: 13px;
+  color: var(--amber-text);
+  font-weight: 500;
+}
+
+.unassignedIcon { font-size: 14px; }
+
+/* ---- Calendar grid ---- */
+.calGrid {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.timeHeader {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-base);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.staffLabel {
+  width: 190px;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.hourLabel {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  border-right: 1px solid var(--border);
+}
+
+/* ---- Staff rows ---- */
+.staffRow {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  min-height: 90px;
+  transition: background var(--transition-fast);
+}
+
+.staffRow:last-child { border-bottom: none; }
+
+.dropTarget { background: var(--primary-light); }
+
+.unassignedRow { background: #FAFAFA; }
+
+.staffInfo {
+  width: 190px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.staffAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.staffName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.staffRole {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ---- Time slots + job cards ---- */
+.timeSlots {
+  flex: 1;
+  display: flex;
+  position: relative;
+  min-width: 0;
+}
+
+.timeSlot {
+  flex: 1;
+  min-width: 80px;
+  border-right: 1px solid var(--border);
+}
+
+.calCard {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  background: var(--primary-light);
+  border: 1.5px solid var(--primary-muted);
+  border-radius: var(--radius-md);
+  padding: 6px 8px;
+  cursor: grab;
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast), opacity var(--transition-fast);
+  z-index: 1;
+}
+
+.calCard:hover {
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.calCard:active { cursor: grabbing; opacity: 0.85; }
+
+.calCardOverdue {
+  background: var(--red-light);
+  border-color: #FCA5A5;
+}
+
+.calCardUnassigned {
+  background: var(--amber-light);
+  border-color: #FDE68A;
+  cursor: grab;
+  border-style: dashed;
+}
+
+.calCardTime {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.calCardOverdue .calCardTime { color: var(--red); }
+.calCardUnassigned .calCardTime { color: var(--amber-text); }
+
+.calCardTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.calCardSub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.calCardPct {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ---- Hint ---- */
+.calHint {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-base);
+}

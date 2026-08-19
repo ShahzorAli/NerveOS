@@ -1,98 +1,214 @@
 'use client';
 
+import { useState } from 'react';
 import { useJobs } from '@/hooks/useJobs';
 import { useAppStore } from '@/store/useAppStore';
-import { JOB_STATUS_CONFIG } from '@/constants';
+import { MyJobsStrip } from '@/components/jobs/MyJobsStrip';
+import { JobCalendarView } from '@/components/jobs/JobCalendarView';
+import { JobListView } from '@/components/jobs/JobListView';
+import { JobDetailPanel } from '@/components/jobs/JobDetailPanel';
+import { NewJobModal } from '@/components/jobs/NewJobModal';
+import type { Job } from '@/types';
 import styles from './jobs.module.css';
 
-function Progress({ milestones }: { milestones: { completed: boolean }[] }) {
-  const done = milestones.filter(m => m.completed).length;
-  const pct = milestones.length ? Math.round((done / milestones.length) * 100) : 0;
-  return (
-    <div className={styles.progress}>
-      <div className={styles.progressTrack}>
-        <div className={styles.progressFill} style={{ width: `${pct}%` }} />
-      </div>
-      <span className={styles.progressLabel}>{done}/{milestones.length} steps</span>
-    </div>
-  );
-}
+type ViewMode = 'calendar' | 'list';
 
 export default function JobsPage() {
-  const { jobs, completeMilestone } = useJobs();
+  const {
+    jobs,
+    myJobsToday,
+    overdueJobs,
+    completeMilestone,
+    assignJob,
+    updateJobStatus,
+    rescheduleJob,
+    cancelJob,
+    addJob,
+  } = useJobs();
+
   const { addToast } = useAppStore();
 
-  const counts = {
-    scheduled: jobs.filter(j => j.status === 'scheduled').length,
-    in_progress: jobs.filter(j => j.status === 'in_progress').length,
-    completed: jobs.filter(j => j.status === 'completed').length,
-  };
+  const [view, setView] = useState<ViewMode>('calendar');
+  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [showNewJob, setShowNewJob] = useState(false);
+
+  // KPIs
+  const scheduled    = jobs.filter(j => j.status === 'scheduled').length;
+  const inProgress   = jobs.filter(j => j.status === 'in_progress').length;
+  const completed    = jobs.filter(j => j.status === 'completed').length;
+  const unassigned   = jobs.filter(j => j.assigneeIds.length === 0 && j.status !== 'cancelled' && j.status !== 'completed').length;
+  const overdueCount = overdueJobs.length;
+
+  function handleCompleteMilestone(jobId: string, milestoneId: string) {
+    completeMilestone(jobId, milestoneId);
+    addToast('Milestone marked complete', 'success');
+    // Update selected job if it's the one being modified
+    if (selectedJob?.id === jobId) {
+      setSelectedJob(prev => {
+        if (!prev) return null;
+        return {
+          ...prev,
+          milestones: prev.milestones.map(m =>
+            m.id === milestoneId ? { ...m, completed: true, completedAt: new Date().toISOString() } : m
+          ),
+        };
+      });
+    }
+  }
+
+  function handleStartJob(jobId: string) {
+    updateJobStatus(jobId, 'in_progress');
+    addToast('Job started', 'info');
+  }
+
+  function handleAssign(jobId: string, assigneeIds: string[]) {
+    assignJob(jobId, assigneeIds);
+    addToast('Assignment updated', 'success');
+    if (selectedJob?.id === jobId) {
+      setSelectedJob(prev => prev ? { ...prev, assigneeIds } : null);
+    }
+  }
+
+  function handleReschedule(jobId: string, scheduledAt: string) {
+    rescheduleJob(jobId, scheduledAt);
+    addToast('Job rescheduled', 'success');
+    if (selectedJob?.id === jobId) {
+      setSelectedJob(prev => prev ? { ...prev, scheduledAt } : null);
+    }
+  }
+
+  function handleCancel(jobId: string) {
+    cancelJob(jobId);
+    addToast('Job cancelled', 'info');
+    setSelectedJob(null);
+  }
+
+  function handleUpdateStatus(jobId: string, status: Job['status']) {
+    updateJobStatus(jobId, status);
+    addToast(status === 'completed' ? 'Job completed — invoice ready' : 'Status updated', 'success');
+    if (selectedJob?.id === jobId) {
+      setSelectedJob(prev => prev ? { ...prev, status } : null);
+    }
+  }
+
+  function handleNewJob(data: Partial<Job> & { milestoneTemplateNames?: string[] }) {
+    const newJob = addJob(data);
+    addToast(`Job "${newJob.title}" created`, 'success');
+    setSelectedJob(newJob);
+  }
 
   return (
-    <div>
+    <div className={styles.page}>
+      {/* Page header */}
       <div className="page-header">
         <div>
-          <h1 className="page-title">Scheduling & Jobs</h1>
-          <p className="page-subtitle">{jobs.length} total jobs · {counts.in_progress} in progress · {counts.scheduled} scheduled</p>
+          <h1 className="page-title">Scheduling &amp; Jobs</h1>
+          <p className="page-subtitle">
+            {jobs.length} total · {inProgress} in progress · {scheduled} scheduled
+            {overdueCount > 0 && (
+              <span className={styles.overdueChip}> · ⚠️ {overdueCount} overdue</span>
+            )}
+          </p>
         </div>
         <div className="page-actions">
-          <button className="btn btn-secondary" onClick={() => addToast('Calendar view coming soon', 'info')}>📅 Calendar</button>
-          <button className="btn btn-primary" onClick={() => addToast('Job created!', 'success')}>+ New Job</button>
+          {/* View toggle */}
+          <div className={styles.viewToggle}>
+            <button
+              className={`${styles.toggleBtn} ${view === 'calendar' ? styles.toggleActive : ''}`}
+              onClick={() => setView('calendar')}
+              id="view-calendar"
+            >
+              📅 Calendar
+            </button>
+            <button
+              className={`${styles.toggleBtn} ${view === 'list' ? styles.toggleActive : ''}`}
+              onClick={() => setView('list')}
+              id="view-list"
+            >
+              ☰ List
+            </button>
+          </div>
+          <button
+            className="btn btn-primary"
+            onClick={() => setShowNewJob(true)}
+            id="new-job-btn"
+          >
+            + New Job
+          </button>
         </div>
       </div>
 
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-        <div className="kpi-card"><div className="kpi-label">Scheduled</div><div className="kpi-value">{counts.scheduled}</div></div>
-        <div className="kpi-card"><div className="kpi-label">In Progress</div><div className="kpi-value">{counts.in_progress}</div></div>
-        <div className="kpi-card"><div className="kpi-label">Completed</div><div className="kpi-value">{counts.completed}</div></div>
+      {/* KPI strip */}
+      <div className={styles.kpiRow}>
+        <div className={`kpi-card ${styles.kpiCard}`}>
+          <div className="kpi-label">Scheduled</div>
+          <div className="kpi-value">{scheduled}</div>
+        </div>
+        <div className={`kpi-card ${styles.kpiCard}`}>
+          <div className="kpi-label">In Progress</div>
+          <div className="kpi-value" style={{ color: 'var(--amber)' }}>{inProgress}</div>
+        </div>
+        <div className={`kpi-card ${styles.kpiCard}`}>
+          <div className="kpi-label">Completed</div>
+          <div className="kpi-value" style={{ color: 'var(--green)' }}>{completed}</div>
+        </div>
+        <div className={`kpi-card ${styles.kpiCard} ${unassigned > 0 ? styles.kpiWarning : ''}`}>
+          <div className="kpi-label">Unassigned</div>
+          <div className="kpi-value" style={{ color: unassigned > 0 ? 'var(--amber)' : 'var(--text-primary)' }}>
+            {unassigned}
+          </div>
+          {unassigned > 0 && <div className={styles.kpiSub}>Needs assignment</div>}
+        </div>
+        <div className={`kpi-card ${styles.kpiCard} ${overdueCount > 0 ? styles.kpiDanger : ''}`}>
+          <div className="kpi-label">Overdue</div>
+          <div className="kpi-value" style={{ color: overdueCount > 0 ? 'var(--red)' : 'var(--text-primary)' }}>
+            {overdueCount}
+          </div>
+          {overdueCount > 0 && <div className={styles.kpiSub}>Past scheduled date</div>}
+        </div>
       </div>
 
-      <div className={styles.jobList}>
-        {jobs.map(job => {
-          const sc = JOB_STATUS_CONFIG[job.status];
-          const badgeCls = { scheduled: 'badge-blue', in_progress: 'badge-amber', on_hold: 'badge-slate', completed: 'badge-green', cancelled: 'badge-red' }[job.status];
-          return (
-            <div key={job.id} className={styles.jobCard}>
-              <div className={styles.jobHeader}>
-                <div>
-                  <div className={styles.jobTitle}>{job.title}</div>
-                  <div className={styles.jobMeta}>
-                    {new Date(job.scheduledAt).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                    &nbsp;·&nbsp; {Math.floor(job.estimatedDuration / 60)}h est.
-                    &nbsp;·&nbsp; {job.type}
-                  </div>
-                </div>
-                <div className={styles.jobRight}>
-                  <span className={`badge ${badgeCls}`}>{sc.label}</span>
-                  <span className={`badge ${job.priority === 'high' ? 'badge-red' : job.priority === 'medium' ? 'badge-amber' : 'badge-slate'}`}>{job.priority}</span>
-                </div>
-              </div>
+      {/* My Jobs Today strip — always visible */}
+      <MyJobsStrip
+        myJobsToday={myJobsToday}
+        onJobClick={setSelectedJob}
+        onCompleteMilestone={handleCompleteMilestone}
+        onStartJob={handleStartJob}
+      />
 
-              <Progress milestones={job.milestones} />
+      {/* Main view */}
+      {view === 'calendar' ? (
+        <JobCalendarView
+          jobs={jobs}
+          onJobClick={setSelectedJob}
+          onAssign={handleAssign}
+        />
+      ) : (
+        <JobListView
+          jobs={jobs}
+          onJobClick={setSelectedJob}
+          onAssign={handleAssign}
+        />
+      )}
 
-              <div className={styles.milestones}>
-                {job.milestones.map(m => (
-                  <button
-                    key={m.id}
-                    className={`${styles.milestone} ${m.completed ? styles.done : ''}`}
-                    onClick={() => {
-                      if (!m.completed) {
-                        completeMilestone(job.id, m.id);
-                        addToast(`"${m.title}" marked complete`, 'success');
-                      }
-                    }}
-                    disabled={m.completed}
-                    title={m.completed ? 'Completed' : 'Mark complete'}
-                  >
-                    <span className={styles.mDot}>{m.completed ? '✓' : m.order}</span>
-                    <span className={styles.mTitle}>{m.title}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      {/* Job detail panel */}
+      <JobDetailPanel
+        job={selectedJob}
+        onClose={() => setSelectedJob(null)}
+        onCompleteMilestone={handleCompleteMilestone}
+        onAssign={handleAssign}
+        onReschedule={handleReschedule}
+        onCancel={handleCancel}
+        onUpdateStatus={handleUpdateStatus}
+      />
+
+      {/* New job modal */}
+      {showNewJob && (
+        <NewJobModal
+          onClose={() => setShowNewJob(false)}
+          onSubmit={handleNewJob}
+        />
+      )}
     </div>
   );
 }
