@@ -1,0 +1,78 @@
+.tableWrap {
+  overflow-x: auto;
+}
+
+.row {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.row:hover td {
+  background: #FAFAFA;
+}
+
+.rowFaulty td {
+  background: #FFF5F5;
+}
+
+.rowFaulty:hover td {
+  background: #FEE2E2;
+}
+
+.serial {
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-muted);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.itemType {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.itemCategory {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.location {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.jobTitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.customerName {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.date {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.warrantyDate {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}

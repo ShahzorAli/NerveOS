@@ -34,12 +34,20 @@ src/
 │   │   ├── Sidebar.tsx
 │   │   ├── Topbar.tsx
 │   │   └── Toast.tsx
-│   └── [feature]/               # Feature-specific components (e.g. /leads)
+│   ├── jobs/                    # Scheduling & Jobs feature components
+│   └── inventory/               # Assets & Inventory feature components
+│       ├── LowStockStrip.tsx    # Orange alert strip (matches MyJobsStrip pattern)
+│       ├── ReceiveStockModal.tsx # Receive stock + serial capture
+│       ├── NewItemTypeModal.tsx  # Define item type (bulk vs serialized toggle)
+│       ├── TransferModal.tsx     # Move stock between locations
+│       ├── StockTable.tsx        # Bulk stock list view
+│       ├── SerializedTable.tsx   # Serialized asset list view
+│       └── ItemDetailPanel.tsx  # Slide-in detail: bulk history OR serial lifecycle
 │
 ├── hooks/                       # Custom React hooks — components call hooks, not fetch directly
 │   ├── useLeads.ts
 │   ├── useJobs.ts
-│   ├── useInventory.ts
+│   ├── useInventory.ts          # Exports: useInventory(), LOCATIONS, CATEGORIES, SERIAL_STATUS_CONFIG, WARRANTY_STATUS
 │   └── useAuth.ts
 │
 ├── lib/
@@ -47,7 +55,7 @@ src/
 │   │   ├── client.ts            # ONE fetch wrapper — auth headers, error handling
 │   │   ├── leads.ts             # Thin wrappers per resource
 │   │   ├── jobs.ts
-│   │   └── inventory.ts
+│   │   └── inventory.ts         # receive, transfer, serials, PO, movements endpoints
 │   └── supabase.ts              # Single Supabase client stub
 │
 ├── store/
@@ -98,7 +106,7 @@ Backend / Supabase
 | `/leads` | §3 | Kanban pipeline + list view, draggable cards, detail side panel |
 | `/jobs` | §4 | Calendar + milestone tracking |
 | `/inbox` | §5 | Unified thread + Knowledge Base |
-| `/inventory` | §6 | Stock table + PO drafting |
+| `/inventory` | §6 | Dual-mode Stock (bulk qty) / Serialized Assets view; low-stock strip; receive, transfer, PO draft; item detail panel with lifecycle + warranty |
 | `/analytics` | §7 | Pre-built reports + custom |
 | `/settings` | §8 | Tabbed admin area |
 
@@ -115,6 +123,10 @@ Key tokens:
 - `--border: #E2E8F0` — default border
 
 Utility classes in `globals.css`: `.btn`, `.btn-primary`, `.input`, `.badge`, `.card`, `.table`, `.kpi-card`, `.page-header`, etc.
+
+### Alert Strip Pattern
+
+Highlighted banners (e.g. `MyJobsStrip` in blue, `LowStockStrip` in orange) share the same visual pattern: gradient background, glassmorphic cards, pulsing dot, `::before`/`::after` decorative circles. Use this pattern for any page-level priority callout.
 
 ---
 

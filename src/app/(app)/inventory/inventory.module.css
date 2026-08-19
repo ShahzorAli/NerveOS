@@ -1,15 +1,64 @@
-.aiBanner {
+/* ---- Control bar (view toggle + filters) ---- */
+
+.controlBar {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  background: var(--purple-light);
-  border: 1px solid var(--purple);
-  border-radius: var(--radius-lg);
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
-.aiIcon { font-size: 22px; flex-shrink: 0; color: var(--purple); }
-.aiContent { flex: 1; }
-.aiTitle { font-size: 13px; font-weight: 700; color: var(--purple-text); }
-.aiDesc { font-size: 13px; color: var(--purple-text); margin-top: 2px; line-height: 1.5; }
+
+/* View toggle pill */
+
+.viewToggle {
+  display: flex;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.toggleBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.toggleBtn:hover {
+  color: var(--text-primary);
+}
+
+.toggleBtnActive {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Filters */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+/* Table header row */
+
+.tableHeader {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,0 +1,94 @@
+.tableWrap {
+  overflow-x: auto;
+}
+
+.row {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.row:hover td {
+  background: #FAFAFA;
+}
+
+.rowLow td {
+  background: #FFFBEB;
+}
+
+.rowLow:hover td {
+  background: #FEF3C7;
+}
+
+.itemName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.itemSku {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+.qty {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.uom {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 3px;
+  font-weight: 400;
+}
+
+.reserved {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.available {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.zero {
+  color: var(--text-muted);
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.threshold {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.row:hover .actions {
+  opacity: 1;
+}

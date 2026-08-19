@@ -1,24 +1,22 @@
+/* ── Overlay ── */
 .overlay {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.5);
-  z-index: 60;
   backdrop-filter: blur(2px);
+  z-index: 60;
   animation: fadeIn 0.15s ease;
 }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
+/* ── Modal shell ── */
 .modal {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   width: 640px;
   max-width: calc(100vw - 32px);
+  height: fit-content;
   max-height: 90vh;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -30,121 +28,134 @@
   overflow: hidden;
   animation: popIn 0.2s ease;
 }
-
 @keyframes popIn {
-  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
-  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
 }
 
 /* ── Header ── */
-.modalHeader {
+.header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 18px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-base);
   flex-shrink: 0;
 }
 
 .headerIcon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
   background: var(--primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 17px;
   flex-shrink: 0;
 }
 
-.modalTitle  { font-size: 16px; font-weight: 700; color: var(--text-primary); }
-.modalSub    { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.headerTitle { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.headerSub   { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
 
 .closeBtn {
   margin-left: auto;
-  background: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
   border: none;
-  font-size: 16px;
+  background: none;
+  font-size: 15px;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all var(--transition-fast);
+  flex-shrink: 0;
 }
 .closeBtn:hover { background: var(--bg-muted); color: var(--text-primary); }
 
-/* ── Form ── */
-.form {
+/* ── Form layout ── */
+.form { display: flex; flex-direction: column; overflow: hidden; flex: 1; }
+
+.body {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  flex: 1;
-}
-
-.formGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 16px;
+  gap: 14px;
   padding: 20px;
   overflow-y: auto;
   flex: 1;
 }
 
+/* Two-column row */
+.fieldGroup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Full-width slot */
+.field2col { display: flex; flex-direction: column; gap: 6px; }
+
 /* ══════════════════════════════════════════
-   MILESTONES SECTION
+   MILESTONES
 ══════════════════════════════════════════ */
-.milestonesSection {
-  background: var(--bg-base);
+.milestoneSection {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: 4px;
+  background: var(--bg-base);
 }
 
-.milestonesHeader {
+.milestoneHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  cursor: default;
+  padding: 11px 14px;
+  gap: 12px;
 }
 
-.milestonesHeaderLeft {
+.milestoneHeaderLeft {
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: 18px;
 }
 
-.milestonesIcon { font-size: 18px; }
-
-.milestonesLabel {
+.milestoneLabel {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
+  line-height: 1;
 }
 
-.milestonesHint {
+.milestoneHint {
   font-size: 11px;
   color: var(--text-muted);
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
-/* Toggle switch */
-.toggle { display: flex; align-items: center; cursor: pointer; flex-shrink: 0; }
-.toggleInput { display: none; }
+/* React-controlled toggle button */
+.toggleBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
 
 .toggleTrack {
   width: 40px;
   height: 22px;
-  background: var(--border-strong);
   border-radius: 99px;
   position: relative;
-  transition: background var(--transition-base);
+  transition: background 0.2s ease;
+  display: block;
 }
-
-.toggleInput:checked + .toggleTrack { background: var(--primary); }
 
 .toggleThumb {
   position: absolute;
@@ -154,53 +165,46 @@
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-  transition: transform var(--transition-base);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease;
 }
-
-.toggleInput:checked + .toggleTrack .toggleThumb { transform: translateX(18px); }
 
 /* Milestone editor */
 .milestoneEditor {
   border-top: 1px solid var(--border);
-  padding: 12px 14px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  animation: expandDown 0.18s ease;
+  gap: 3px;
+  animation: expandDown 0.15s ease;
 }
-
 @keyframes expandDown {
-  from { opacity: 0; transform: translateY(-6px); }
+  from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.emptyMilestones {
+.milestoneEmpty {
   text-align: center;
-  padding: 12px;
+  padding: 10px;
   font-size: 12px;
   color: var(--text-muted);
 }
 
-/* Milestone row */
-.milestoneRow {
+/* Row */
+.msRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
+  gap: 7px;
+  padding: 5px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
+.msRow:hover { background: var(--bg-muted); border-color: var(--border); }
 
-.milestoneRow:hover {
-  background: var(--bg-muted);
-  border-color: var(--border);
-}
-
-.mRowNum {
-  width: 22px;
-  height: 22px;
+.msNum {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--primary-light);
   color: var(--primary);
@@ -212,7 +216,7 @@
   flex-shrink: 0;
 }
 
-.mRowTitle {
+.msTitle {
   flex: 1;
   font-size: 13px;
   color: var(--text-primary);
@@ -221,59 +225,50 @@
   border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
+  user-select: none;
 }
+.msTitle:hover { background: rgba(37,99,235,0.06); }
 
-.mRowTitle:hover { background: rgba(37, 99, 235, 0.06); }
+.msTitleEmpty { color: var(--text-muted); font-style: italic; font-size: 12px; }
 
-.mRowPlaceholder { color: var(--text-muted); font-style: italic; font-size: 12px; }
-
-.mRowEditHint {
+.msEditIcon {
   font-size: 11px;
   color: var(--text-muted);
   opacity: 0;
   transition: opacity var(--transition-fast);
   flex-shrink: 0;
 }
+.msRow:hover .msEditIcon { opacity: 1; }
 
-.milestoneRow:hover .mRowEditHint { opacity: 1; }
-
-.mRowInput {
+.msInput {
   flex: 1;
   padding: 4px 8px !important;
   font-size: 13px !important;
-  height: auto !important;
 }
 
-.mRowMoveGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  flex-shrink: 0;
-}
+.msMoveGroup { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
 
-.mRowMove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.msMoveBtn {
   width: 20px;
-  height: 16px;
+  height: 15px;
   border: none;
   background: none;
   color: var(--text-muted);
   font-size: 11px;
   cursor: pointer;
   border-radius: 3px;
-  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  line-height: 1;
+  transition: all var(--transition-fast);
 }
+.msMoveBtn:hover:not(:disabled) { background: var(--bg-muted); color: var(--text-primary); }
+.msMoveBtn:disabled { opacity: 0.2; cursor: not-allowed; }
 
-.mRowMove:hover:not(:disabled) { background: var(--bg-muted); color: var(--text-primary); }
-.mRowMove:disabled { opacity: 0.25; cursor: not-allowed; }
-
-.mRowRemove {
+.msRemoveBtn {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -288,15 +283,11 @@
   transition: all var(--transition-fast);
   flex-shrink: 0;
 }
+.msRemoveBtn:hover { background: var(--red-light); color: var(--red); }
 
-.mRowRemove:hover {
-  background: var(--red-light);
-  color: var(--red);
-}
-
-.addMilestoneBtn {
+.msAddBtn {
   align-self: flex-start;
-  margin-top: 6px;
+  margin-top: 5px;
   padding: 5px 12px;
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-sm);
@@ -307,35 +298,19 @@
   cursor: pointer;
   transition: all var(--transition-fast);
 }
-
-.addMilestoneBtn:hover {
-  background: var(--primary-light);
-  border-color: var(--primary-muted);
-}
+.msAddBtn:hover { background: var(--primary-light); border-color: var(--primary-muted); }
 
 /* ══════════════════════════════════════════
-   ASSIGN TO — Horizontal staff slider
+   ASSIGN TO — horizontal staff slider
 ══════════════════════════════════════════ */
-.assignSection {
-  margin-bottom: 4px;
-}
-
 .assignHeader {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
-}
-
-.assignLabel {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
+  margin-bottom: 2px;
 }
 
 .assignCount {
-  display: inline-flex;
-  align-items: center;
   padding: 1px 8px;
   border-radius: 99px;
   background: var(--primary-light);
@@ -344,81 +319,63 @@
   font-weight: 600;
 }
 
-/* Horizontal scrollable track */
+/* Horizontal scroll track */
 .staffSlider {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
-  /* Snap to cards */
-  scroll-snap-type: x mandatory;
 }
+.staffSlider::-webkit-scrollbar       { height: 4px; }
+.staffSlider::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
-.staffSlider::-webkit-scrollbar         { height: 4px; }
-.staffSlider::-webkit-scrollbar-track   { background: transparent; }
-.staffSlider::-webkit-scrollbar-thumb   { background: var(--border-strong); border-radius: 99px; }
-
-/* Individual staff card */
+/* Staff card */
 .staffCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 12px 14px;
-  min-width: 110px;
+  min-width: 104px;
+  padding: 12px 10px;
   flex-shrink: 0;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   cursor: pointer;
-  position: relative;
-  transition: all var(--transition-fast);
   scroll-snap-align: start;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+              box-shadow var(--transition-fast), transform var(--transition-fast);
 }
-
-.staffCard:hover {
-  border-color: var(--primary-muted);
-  background: var(--primary-light);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.staffCardSelected {
-  border-color: var(--primary);
-  background: var(--primary-light);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
+.staffCard:hover { border-color: var(--primary-muted); background: var(--primary-light); transform: translateY(-2px); }
 
 /* Green tick badge */
 .staffTick {
   position: absolute;
   top: 6px;
   right: 6px;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--green);
   color: #fff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   animation: tickPop 0.15s ease;
 }
-
-@keyframes tickPop {
-  from { transform: scale(0); }
-  to   { transform: scale(1); }
-}
+@keyframes tickPop { from { transform: scale(0); } to { transform: scale(1); } }
 
 .staffAvatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #fff;
   display: flex;
@@ -427,37 +384,33 @@
   transition: box-shadow var(--transition-fast);
 }
 
-.staffCardSelected .staffAvatar {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary);
-}
-
 .staffName {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-primary);
   text-align: center;
-  white-space: nowrap;
+  max-width: 88px;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 90px;
+  white-space: nowrap;
 }
 
 .staffRole {
   font-size: 10px;
   color: var(--text-muted);
   text-align: center;
-  white-space: nowrap;
+  max-width: 88px;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 90px;
+  white-space: nowrap;
 }
 
 /* ── Footer ── */
-.formFooter {
+.footer {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  padding: 14px 20px;
+  padding: 12px 20px;
   border-top: 1px solid var(--border);
   background: var(--bg-base);
   flex-shrink: 0;

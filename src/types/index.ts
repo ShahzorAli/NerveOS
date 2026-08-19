@@ -164,6 +164,9 @@ export interface KnowledgeArticle {
 // ------- Assets & Inventory -------
 
 export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
+export type SerialStatus = 'in_stock' | 'reserved' | 'installed' | 'returned_faulty';
+export type StockLocation = 'warehouse' | 'truck_1' | 'truck_2' | 'truck_3' | 'job_site';
+export type MovementType = 'receive' | 'transfer' | 'reserve' | 'install' | 'adjust' | 'return';
 
 export interface InventoryItem {
   id: string;
@@ -171,13 +174,61 @@ export interface InventoryItem {
   name: string;
   category: string;
   description?: string;
+  unitOfMeasure: string; // e.g. 'unit', 'meter', 'box', 'roll'
   unitPrice: number; // cents
   stockQuantity: number;
+  reservedQuantity: number;
   lowStockThreshold: number;
+  reorderQuantity: number;
   status: StockStatus;
   serialTracked: boolean;
+  location: StockLocation;
+  supplier?: string;
+  defaultWarrantyMonths?: number; // only for serialized
   createdAt: string;
   updatedAt: string;
+}
+
+export interface SerializedAsset {
+  id: string;
+  serialNumber: string;
+  itemId: string;
+  itemName: string;
+  itemCategory: string;
+  status: SerialStatus;
+  location: StockLocation;
+  jobId?: string;
+  jobTitle?: string;
+  customerId?: string;
+  customerName?: string;
+  receivedAt: string;
+  installedAt?: string;
+  warrantyExpiry?: string; // ISO date
+  notes?: string;
+}
+
+export interface StockMovement {
+  id: string;
+  itemId: string;
+  type: MovementType;
+  quantity: number;
+  fromLocation?: StockLocation;
+  toLocation?: StockLocation;
+  serialNumbers?: string[];
+  jobId?: string;
+  supplier?: string;
+  reason?: string;
+  performedBy: string;
+  performedAt: string;
+}
+
+export interface InventoryTransfer {
+  itemId: string;
+  quantity: number;
+  serialNumbers?: string[];
+  fromLocation: StockLocation;
+  toLocation: StockLocation;
+  reason?: string;
 }
 
 export interface InventoryReservation {
@@ -185,13 +236,15 @@ export interface InventoryReservation {
   itemId: string;
   item?: InventoryItem;
   jobId: string;
+  jobTitle?: string;
   quantity: number;
+  serialNumbers?: string[];
   reservedAt: string;
 }
 
 export interface PurchaseOrder {
   id: string;
-  supplierId?: string;
+  supplier?: string;
   items: POItem[];
   status: 'draft' | 'sent' | 'received' | 'cancelled';
   totalAmount: number;
