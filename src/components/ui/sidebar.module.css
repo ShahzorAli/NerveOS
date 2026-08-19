@@ -17,6 +17,7 @@
 
 .sidebar.collapsed {
   width: var(--sidebar-collapsed-width);
+  cursor: pointer;
 }
 
 /* Brand Header */

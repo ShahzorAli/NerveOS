@@ -5,10 +5,19 @@ import type { Lead, LeadStage, LeadSource } from '@/types';
 import { useLeads, LEAD_SOURCES, REPS, type SortKey } from '@/hooks/useLeads';
 import { useAppStore } from '@/store/useAppStore';
 import { LEAD_STAGES } from '@/constants';
+import dynamic from 'next/dynamic';
 import { KanbanBoard } from '@/components/leads/KanbanBoard';
 import { LeadTable } from '@/components/leads/LeadTable';
-import { LeadDetailPanel } from '@/components/leads/LeadDetailPanel';
-import { NewLeadModal } from '@/components/leads/NewLeadModal';
+
+const LeadDetailPanel = dynamic(
+  () => import('@/components/leads/LeadDetailPanel').then((m) => m.LeadDetailPanel),
+  { ssr: false }
+);
+
+const NewLeadModal = dynamic(
+  () => import('@/components/leads/NewLeadModal').then((m) => m.NewLeadModal),
+  { ssr: false }
+);
 import styles from './leads.module.css';
 
 

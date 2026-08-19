@@ -98,17 +98,26 @@ function Icon({ name }: { name: string }) {
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { sidebarCollapsed, toggleSidebar, activeWorkspace, addToast } = useAppStore();
+  const { sidebarCollapsed, setSidebarCollapsed, toggleSidebar, activeWorkspace, addToast } = useAppStore();
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
 
   const handleLogout = () => {
     addToast('Signing out…', 'info');
-    setTimeout(() => router.push('/login'), 600);
+    router.push('/login');
+  };
+
+  const handleSidebarClick = () => {
+    if (sidebarCollapsed) {
+      setSidebarCollapsed(false);
+    }
   };
 
   return (
-    <aside className={`${styles.sidebar} ${sidebarCollapsed ? styles.collapsed : ''}`}>
+    <aside
+      className={`${styles.sidebar} ${sidebarCollapsed ? styles.collapsed : ''}`}
+      onClick={handleSidebarClick}
+    >
       {/* Brand Header with Collapse Toggle */}
       <div className={styles.brandRow}>
         <div className={styles.brand}>
@@ -130,7 +139,10 @@ export function Sidebar() {
 
         <button
           className={styles.toggleBtn}
-          onClick={toggleSidebar}
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleSidebar();
+          }}
           title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
@@ -160,6 +172,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               className={`${styles.navItem} ${isActive(item.href) ? styles.active : ''}`}
               title={sidebarCollapsed ? item.label : undefined}
             >
@@ -180,6 +193,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               className={`${styles.navItem} ${isActive(item.href) ? styles.active : ''}`}
               title={sidebarCollapsed ? item.label : undefined}
             >

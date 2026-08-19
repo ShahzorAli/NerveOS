@@ -19,8 +19,6 @@ export default function LoginPage() {
     if (!email || !password) { setError('Please enter your email and password.'); return; }
     setLoading(true);
     // Swap: const { error } = await supabase.auth.signInWithPassword({ email, password });
-    await new Promise(r => setTimeout(r, 600));
-    setLoading(false);
     router.push('/dashboard');
   }
 

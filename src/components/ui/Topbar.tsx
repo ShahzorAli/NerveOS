@@ -65,7 +65,7 @@ export function Topbar() {
             </svg>
           </button>
 
-          <Link href="/inbox" className={styles.iconBtn} title="Notifications & AI Inbox">
+          <Link href="/inbox" prefetch={true} className={styles.iconBtn} title="Notifications & AI Inbox">
             <svg
               width="16"
               height="16"
@@ -82,7 +82,7 @@ export function Topbar() {
 
           <div className={styles.divider} />
 
-          <Link href="/settings" className={styles.user} title="Account Settings">
+          <Link href="/settings" prefetch={true} className={styles.user} title="Account Settings">
             <div className={styles.avatar}>E</div>
             <div className={styles.userMeta}>
               <div className={styles.userName}>Eleanor Vance</div>

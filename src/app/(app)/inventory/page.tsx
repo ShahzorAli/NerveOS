@@ -5,11 +5,24 @@ import { useInventory, CATEGORIES, SERIAL_STATUS_CONFIG } from '@/hooks/useInven
 import { useAppStore } from '@/store/useAppStore';
 import type { InventoryItem, SerializedAsset } from '@/types';
 
-import { ReceiveStockModal } from '@/components/inventory/ReceiveStockModal';
-import { NewItemTypeModal }  from '@/components/inventory/NewItemTypeModal';
-import { ItemDetailPanel }   from '@/components/inventory/ItemDetailPanel';
+import dynamic from 'next/dynamic';
 import { StockTable }        from '@/components/inventory/StockTable';
 import { SerializedTable }   from '@/components/inventory/SerializedTable';
+
+const ReceiveStockModal = dynamic(
+  () => import('@/components/inventory/ReceiveStockModal').then((m) => m.ReceiveStockModal),
+  { ssr: false }
+);
+
+const NewItemTypeModal = dynamic(
+  () => import('@/components/inventory/NewItemTypeModal').then((m) => m.NewItemTypeModal),
+  { ssr: false }
+);
+
+const ItemDetailPanel = dynamic(
+  () => import('@/components/inventory/ItemDetailPanel').then((m) => m.ItemDetailPanel),
+  { ssr: false }
+);
 
 import styles from './inventory.module.css';
 

@@ -159,6 +159,13 @@ Use `position: fixed; inset: 0; margin: auto; height: fit-content` instead of `t
 
 Available vertical definitions include: `generic` (Standard B2B Field Service), `solar` (Solar & Energy Storage), `hvac` (Mechanical & HVAC), and `roofing` (Roofing & Restoration).
 
+### Performance Architecture & Code Splitting
+
+1. **Lazy Modal & Drawer Loading**: All heavy modals and slide-in panels (e.g. `LeadDetailPanel`, `NewLeadModal`, `JobDetailPanel`, `NewJobModal`, `ReceiveStockModal`, `ItemDetailPanel`) are dynamically loaded via `next/dynamic` (`ssr: false`) to keep initial route bundles ultra-lightweight.
+2. **Zero-Blocking Self-Hosted Fonts**: Fonts are managed exclusively through `next/font/google` with `display: 'swap'` and `preload: true`. No external `@import url('https://fonts.googleapis.com/...')` is permitted in CSS files.
+3. **Route Prefetching**: Sidebar & Topbar navigation links use `prefetch={true}` so route chunks are loaded into browser cache prior to user interaction.
+4. **App Route Suspense**: `src/app/(app)/loading.tsx` provides an immediate skeleton fallback during route transitions.
+
 ---
 
 ## Supabase Integration (when ready)

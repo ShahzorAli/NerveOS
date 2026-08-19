@@ -3,11 +3,20 @@
 import { useState } from 'react';
 import { useJobs } from '@/hooks/useJobs';
 import { useAppStore } from '@/store/useAppStore';
+import dynamic from 'next/dynamic';
 import { MyJobsStrip } from '@/components/jobs/MyJobsStrip';
 import { JobCalendarView } from '@/components/jobs/JobCalendarView';
 import { JobListView } from '@/components/jobs/JobListView';
-import { JobDetailPanel } from '@/components/jobs/JobDetailPanel';
-import { NewJobModal } from '@/components/jobs/NewJobModal';
+
+const JobDetailPanel = dynamic(
+  () => import('@/components/jobs/JobDetailPanel').then((m) => m.JobDetailPanel),
+  { ssr: false }
+);
+
+const NewJobModal = dynamic(
+  () => import('@/components/jobs/NewJobModal').then((m) => m.NewJobModal),
+  { ssr: false }
+);
 import type { Job } from '@/types';
 import styles from './jobs.module.css';
 
